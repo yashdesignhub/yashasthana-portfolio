@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import crtMonitor from './assets/crt-monitor.png';
 import crtScanlines from './assets/crt-scanlines.png';
 import { DesktopIcon } from './components/DesktopIcon';
+import { HeroBalloons, useHeroBalloons } from './components/HeroBalloons';
 import { Taskbar } from './components/Taskbar';
 import { XpWindow } from './components/XpWindow';
 import { AboutMeContent } from './components/windows/AboutMeContent';
@@ -34,6 +35,8 @@ export default function App() {
   const [topZIndex, setTopZIndex] = useState<number>(10);
   const [isStartOpen, setIsStartOpen] = useState<boolean>(false);
   const [recycleMessage, setRecycleMessage] = useState<string | null>(null);
+  const { balloons, handleHeroEnter, handleHeroLeave, removeBalloon } =
+    useHeroBalloons();
 
   useEffect(() => {
     const handleResize = () => {
@@ -197,13 +200,22 @@ export default function App() {
           style={{ transform: `scale(${scale})` }}
         >
           <div className="crt-screen">
-            <div className="xp-hero" aria-hidden="true">
+            <div
+              className="xp-hero"
+              onMouseEnter={handleHeroEnter}
+              onMouseLeave={handleHeroLeave}
+            >
               <h1 className="xp-hero__title">My Portfolio</h1>
               <div className="xp-hero__meta">
                 <span>Yash Asthana</span>
                 <span>2026</span>
               </div>
             </div>
+
+            <HeroBalloons
+              balloons={balloons}
+              onBalloonComplete={removeBalloon}
+            />
 
             <nav className="xp-desktop-icons" aria-label="Desktop Shortcuts">
               {DESKTOP_APPS.map((app) => (

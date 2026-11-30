@@ -97,7 +97,15 @@ body,
   flex-direction: column;
   align-items: flex-start;
   gap: 17px;
-  pointer-events: none;
+  z-index: 2;
+  pointer-events: auto;
+  user-select: none;
+  cursor: default;
+  transition: filter 220ms ease;
+}
+
+.xp-hero:hover {
+  filter: drop-shadow(0 4px 18px rgba(255, 255, 255, 0.25));
 }
 
 .xp-hero__title {
@@ -118,6 +126,68 @@ body,
   line-height: normal;
   color: #ffffff;
   white-space: nowrap;
+}
+
+/* Hero Hover Balloons */
+.xp-balloons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 6;
+}
+
+.xp-balloon {
+  position: absolute;
+  bottom: 24px;
+  transform-origin: center bottom;
+  animation-name: xp-balloon-float;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 6px rgba(10, 24, 66, 0.28));
+}
+
+.xp-balloon__svg {
+  display: block;
+}
+
+@keyframes xp-balloon-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 0, 0) scale(calc(0.15 * var(--balloon-scale, 1)))
+      rotate(0deg);
+  }
+  8% {
+    opacity: 1;
+    transform: translate3d(calc(-50% + var(--sway, 16px) * 0.2), -62px, 0)
+      scale(calc(1.14 * var(--balloon-scale, 1)))
+      rotate(calc(var(--tilt, 5deg) * 0.5));
+  }
+  16% {
+    opacity: 1;
+    transform: translate3d(calc(-50% + var(--sway, 16px) * 0.45), -118px, 0)
+      scale(calc(0.98 * var(--balloon-scale, 1)))
+      rotate(var(--tilt, 5deg));
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(calc(-50% - var(--sway, 16px) * 0.75), -310px, 0)
+      scale(var(--balloon-scale, 1))
+      rotate(calc(var(--tilt, 5deg) * -0.8));
+  }
+  75% {
+    opacity: 0.96;
+    transform: translate3d(calc(-50% + var(--sway, 16px) * 0.85), -510px, 0)
+      scale(var(--balloon-scale, 1))
+      rotate(calc(var(--tilt, 5deg) * 0.7));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% - var(--sway, 16px) * 0.3), -700px, 0)
+      scale(calc(0.95 * var(--balloon-scale, 1)))
+      rotate(calc(var(--tilt, 5deg) * -0.4));
+  }
 }
 
 /* Desktop Icons */

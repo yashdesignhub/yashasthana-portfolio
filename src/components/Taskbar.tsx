@@ -1,5 +1,14 @@
+import { useEffect, useState } from 'react';
 import { DESKTOP_APPS } from '../data/portfolioData';
 import type { OpenWindowState, WindowId } from '../types/desktop';
+
+function formatTrayTime(date: Date): string {
+  const hours24 = date.getHours();
+  const minutes = date.getMinutes().toString().padStart(2, '0');
+  const period = hours24 >= 12 ? 'PM' : 'AM';
+  const hours12 = hours24 % 12 || 12;
+  return `${hours12}:${minutes}${period}`;
+}
 
 interface TaskbarProps {
   openWindows: OpenWindowState[];
@@ -18,6 +27,15 @@ export function Taskbar({
   onSelectTaskTab,
   onLaunchFromStart,
 }: TaskbarProps) {
+  const [timeText, setTimeText] = useState(() => formatTrayTime(new Date()));
+
+  useEffect(() => {
+    const update = () => setTimeText(formatTrayTime(new Date()));
+    update();
+    const intervalId = window.setInterval(update, 1000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   return (
     <div className="xp-taskbar">
       {isStartOpen && (
@@ -99,7 +117,7 @@ export function Taskbar({
         <span className="xp-tray__icon" aria-hidden="true">
           🔊
         </span>
-        <span className="xp-tray__clock">11:47PM</span>
+        <span className="xp-tray__clock">{timeText}</span>
       </div>
     </div>
   );

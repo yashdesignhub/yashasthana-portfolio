@@ -49,10 +49,11 @@ export const DESKTOP_APPS: DesktopAppConfig[] = [
     taskbarLabel: '📄 Resume',
     windowTitle: 'Resume – Yash Asthana',
     iconEmoji: '📄',
-    width: 320,
-    defaultPosition: { x: 110, y: 60 },
+    width: 680,
+    bodyHeight: 500,
+    defaultPosition: { x: 140, y: 30 },
     menuItems: ['File', 'Edit', 'View', 'Help'],
-    statusText: 'resume_yash_asthana.pdf',
+    statusText: 'Yash Asthana — Resume.pdf | 1 Page',
   },
   {
     id: 'contact',
@@ -153,7 +154,10 @@ export const ABOUT_EDUCATION = [
 ];
 
 export const ABOUT_CERTIFICATES = [
-  { label: 'Product Design Fellowship' },
+  {
+    label: 'Product Design Fellowship',
+    url: 'https://nextleap.app/certificates/verify/nlcert90xknn0a49z9mtpy',
+  },
   {
     label: 'AI - Driven Product Design',
     url: 'https://www.linkedin.com/learning/certificates/7d25e4aaeb4ba116567e6399d14f90cc4d948c7b6b8e3b969cb2112702d1b4f5?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BO3CZRI8%2BTGSww2F7z9KxYw%3D%3D',
@@ -164,23 +168,152 @@ export const ABOUT_CERTIFICATES = [
   },
 ];
 
-export const RESUME_PROFILE = [
-  { label: 'Name:', value: 'Yash Asthana' },
-  { label: 'Role:', value: 'Product Designer | UI UX Designer' },
-  { label: 'Experience:', value: '4+ Years' },
-  { label: 'Location:', value: 'Lucknow, India' },
-];
-
-export const RESUME_SPECIALIZATIONS = [
-  '• UX Research & User Testing',
-  '• Interaction & Interface Design',
-  '• Digital Product Experiences',
-  '• Design Systems & Figma',
-  '• Brand Identity Design',
-];
-
 export const RESUME_PDF_URL =
-  'https://drive.google.com/file/d/1eAdMsf-1oeweFRc7wfdASYrkPJfxSfgQ/view?usp=sharing';
+  'https://drive.google.com/file/d/1hvxH_IyrQwZB2Ttm57rqj7j4gALUhO8t/view?usp=sharing';
+
+export interface ResumeExperienceItem {
+  role: string;
+  period: string;
+  bullets: string[];
+}
+
+export interface ResumeCaseStudyItem {
+  title: string;
+  url: string;
+  bullets: string[];
+}
+
+export const RESUME_DATA = {
+  name: 'Yash Asthana',
+  role: 'Product Designer | UI UX Designer',
+  summary:
+    'Product Designer with 4 years of experience designing web and mobile products from research to high-fidelity prototypes. Skilled at translating user insights into intuitive interfaces that improve usability, engagement, and product outcomes.',
+  skills: {
+    design: [
+      'Product Design',
+      'UX Research',
+      'Interaction Design',
+      'Wireframing',
+      'Prototyping',
+      'Design Systems',
+    ],
+    tools: ['Figma', 'Framer', 'Figjam', 'Photoshop', 'Illustrator'],
+  },
+  education: [
+    {
+      degree: 'B.E. Civil Engineering',
+      school: 'Ramaiah Institute of Technology',
+      period: '2019 – 2023',
+    },
+    {
+      degree: 'Product Designer Fellowship',
+      school: 'Nextleap',
+      period: '2025 – 2026',
+    },
+  ],
+  certificates: [
+    {
+      label: 'Product Designer Fellowship',
+      url: 'https://nextleap.app/certificates/verify/nlcert90xknn0a49z9mtpy',
+    },
+    {
+      label: 'AI-Driven Product Designer',
+      url: 'https://www.linkedin.com/learning/certificates/7d25e4aaeb4ba116567e6399d14f90cc4d948c7b6b8e3b969cb2112702d1b4f5?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BO3CZRI8%2BTGSww2F7z9KxYw%3D%3D',
+    },
+    {
+      label: 'Google UX Design',
+      url: 'https://www.coursera.org/account/accomplishments/professional-cert/HTGJ9Q3N3GHG?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=prof',
+    },
+  ],
+  contact: [
+    {
+      icon: '✉️',
+      label: 'Email',
+      href: 'mailto:yashasthana10@gmail.com',
+    },
+    {
+      icon: '📞',
+      label: '+919026546917',
+      href: 'tel:+919026546917',
+    },
+    {
+      icon: '💼',
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/yashasthanaa/',
+    },
+    {
+      icon: '🎨',
+      label: 'Portfolio',
+      href: 'https://www.behance.net/yashasthana',
+    },
+  ],
+  experience: [
+    {
+      role: 'Product Designer | Helpee Elder Care',
+      period: 'July 2026 – Present',
+      bullets: [
+        'Designed end-to-end product experiences across caregiver and customer-facing apps.',
+        'Uncovered user needs and design opportunities through stakeholder research and UX audits.',
+        'Simplified complex workflows across caregiver onboarding, availability, payments, and service management.',
+        'Translated business requirements into intuitive user flows, information architecture, and high-fidelity UI.',
+        'Leveraged website analytics and implementation reviews to identify usability gaps and inform design improvements.',
+      ],
+    },
+    {
+      role: 'Freelance Product Designer',
+      period: 'May 2025 – July 2026',
+      bullets: [
+        'Designed end-to-end product experiences for web and mobile platforms using Figma.',
+        'Conducted UX research and usability testing to refine flows.',
+        'Built reusable UI components and scalable design systems.',
+      ],
+    },
+    {
+      role: 'UI/UX Design Intern | Wyreflow Technologies',
+      period: 'Nov 2024 – Feb 2025',
+      bullets: [
+        'Conducted user research to identify usability issues and improve product workflows.',
+        'Improved usability by 15% and engagement by 20%.',
+        'Designed prototypes and collaborated with developers in agile product cycles.',
+      ],
+    },
+    {
+      role: 'Graphics & UI/UX Designer | Huemn',
+      period: 'Mar 2024 – Sept 2024',
+      bullets: [
+        'Designed UI layouts and interface components for digital platforms.',
+        'Created visual assets supporting product and marketing.',
+      ],
+    },
+    {
+      role: 'Freelance UI UX Designer',
+      period: 'Mar 2021 – Dec 2022',
+      bullets: [
+        'Designed web and mobile interfaces end-to-end using Figma, from research and wireframes to final UI, tailored to user and business needs.',
+      ],
+    },
+  ] as ResumeExperienceItem[],
+  caseStudies: [
+    {
+      title: 'Twilight Transition | Instagram Sleep UX',
+      url: 'https://www.behance.net/gallery/245341791/Twilight-Transition',
+      bullets: [
+        'Designed a UX intervention to reduce late-night doomscrolling.',
+        'Introduced sensory UI cues and friction-based interaction pauses.',
+        'Built an interactive prototype demonstrating improved bedtime disengagement.',
+      ],
+    },
+    {
+      title: 'Menu to Meal | Zomato UX Redesign',
+      url: 'https://www.behance.net/gallery/245496091/Zomato-Case-Study',
+      bullets: [
+        'Created a UX solution to minimize user decision fatigue.',
+        'Redesigned key flows (homepage, search, cart) to improve clarity and navigation.',
+        'Developed an interactive prototype showcasing a smoother ordering flow.',
+      ],
+    },
+  ] as ResumeCaseStudyItem[],
+};
 
 export const CONTACT_METHODS = [
   {

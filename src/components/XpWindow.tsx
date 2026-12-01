@@ -2,12 +2,12 @@ import { useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import type { DesktopAppConfig, OpenWindowState } from '../types/desktop';
 
-const SCREEN_WIDTH = 840;
-const DESKTOP_WORK_HEIGHT = 579; // 620px screen minus 41px taskbar
+const TASKBAR_HEIGHT = 41;
 
 interface XpWindowProps {
   config: DesktopAppConfig;
   state: OpenWindowState;
+  viewport: { width: number; height: number };
   isActive: boolean;
   statusOverride?: string;
   onFocus: () => void;
@@ -22,6 +22,7 @@ interface XpWindowProps {
 export function XpWindow({
   config,
   state,
+  viewport,
   isActive,
   statusOverride,
   onFocus,
@@ -39,17 +40,30 @@ export function XpWindow({
     winY: number;
   } | null>(null);
 
+  const workHeight = Math.max(220, viewport.height - TASKBAR_HEIGHT);
+  const isMobile = viewport.width <= 640;
+  const effectiveWidth = isMobile
+    ? Math.max(240, viewport.width - 16)
+    : Math.min(config.width, Math.max(260, viewport.width - 16));
+  const clampedX = isMobile
+    ? 8
+    : Math.max(0, Math.min(state.position.x, Math.max(0, viewport.width - effectiveWidth)));
+  const clampedY = Math.max(
+    0,
+    Math.min(state.position.y, Math.max(0, workHeight - 60))
+  );
+
   const handleTitlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('button')) return;
     onFocus();
-    if (state.isMaximized) return;
+    if (state.isMaximized || isMobile) return;
 
     e.currentTarget.setPointerCapture(e.pointerId);
     dragOrigin.current = {
       pointerX: e.clientX,
       pointerY: e.clientY,
-      winX: state.position.x,
-      winY: state.position.y,
+      winX: clampedX,
+      winY: clampedY,
     };
   };
 
@@ -58,22 +72,13 @@ export function XpWindow({
     const dx = e.clientX - dragOrigin.current.pointerX;
     const dy = e.clientY - dragOrigin.current.pointerY;
 
-    // Account for responsive CSS scaling on the CRT monitor stage
-    const stageEl = e.currentTarget.closest('.crt-screen') as HTMLElement | null;
-    const scale = stageEl
-      ? stageEl.getBoundingClientRect().width / SCREEN_WIDTH
-      : 1;
-
     const nextX = Math.max(
       0,
-      Math.min(
-        SCREEN_WIDTH - config.width,
-        dragOrigin.current.winX + dx / scale
-      )
+      Math.min(viewport.width - effectiveWidth, dragOrigin.current.winX + dx)
     );
     const nextY = Math.max(
       0,
-      Math.min(DESKTOP_WORK_HEIGHT - 60, dragOrigin.current.winY + dy / scale)
+      Math.min(workHeight - 60, dragOrigin.current.winY + dy)
     );
 
     onMove({ x: Math.round(nextX), y: Math.round(nextY) });
@@ -87,22 +92,23 @@ export function XpWindow({
     ? {
         left: 0,
         top: 0,
-        width: SCREEN_WIDTH,
-        height: DESKTOP_WORK_HEIGHT,
+        width: viewport.width,
+        height: workHeight,
         zIndex: state.zIndex,
       }
     : {
-        left: state.position.x,
-        top: state.position.y,
-        width: config.width,
+        left: clampedX,
+        top: clampedY,
+        width: effectiveWidth,
+        maxHeight: Math.max(180, workHeight - clampedY - 8),
         zIndex: state.zIndex,
       };
 
   const bodyStyle = state.isMaximized
     ? { flex: 1, minHeight: 0 }
     : config.bodyHeight
-      ? { height: config.bodyHeight }
-      : undefined;
+      ? { height: config.bodyHeight, flex: '0 1 auto', minHeight: 0 }
+      : { flex: '1 1 auto', minHeight: 0 };
 
   return (
     <section

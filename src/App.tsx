@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
-import crtMonitor from './assets/crt-monitor.png';
+import { useEffect, useRef, useState } from 'react';
+import billGatesPeek from './assets/bill-gates-peek.png';
 import crtScanlines from './assets/crt-scanlines.png';
+import xpHillForeground from './assets/xp-hill-foreground.png';
+import xpWallpaper from './assets/xp-wallpaper.jpg';
+import { BubbleLayer, useBubbles } from './components/BubblePopper';
 import { DesktopIcon } from './components/DesktopIcon';
-import { HeroBalloons, useHeroBalloons } from './components/HeroBalloons';
 import { Taskbar } from './components/Taskbar';
 import { XpWindow } from './components/XpWindow';
 import { AboutMeContent } from './components/windows/AboutMeContent';
@@ -13,43 +15,74 @@ import { MyWorkContent } from './components/windows/MyWorkContent';
 import { RecycleBinContent } from './components/windows/RecycleBinContent';
 import { ResumeContent } from './components/windows/ResumeContent';
 import { DESKTOP_APPS } from './data/portfolioData';
-import type { OpenWindowState, WindowId } from './types/desktop';
+import type { DesktopAppConfig, OpenWindowState, WindowId } from './types/desktop';
 
-const STAGE_WIDTH = 1024;
-const STAGE_HEIGHT = 768;
+function getInitialScreenSize(): { width: number; height: number } {
+  if (typeof window === 'undefined') return { width: 1024, height: 700 };
+  return {
+    width: Math.max(280, window.innerWidth - 96),
+    height: Math.max(320, window.innerHeight - 110),
+  };
+}
 
-function getInitialScale(): number {
-  if (typeof window === 'undefined') return 1;
-  return Math.min(
-    window.innerWidth / STAGE_WIDTH,
-    window.innerHeight / STAGE_HEIGHT,
-    1.15
+function getResponsivePosition(
+  app: DesktopAppConfig,
+  screenSize: { width: number; height: number }
+): { x: number; y: number } {
+  const workHeight = Math.max(200, screenSize.height - 41);
+  if (screenSize.width <= 640) {
+    return { x: 8, y: 12 };
+  }
+  const effectiveWidth = Math.min(app.width, screenSize.width - 16);
+  const extraX = Math.max(0, Math.round((screenSize.width - 840) * 0.35));
+  const extraY = Math.max(0, Math.round((screenSize.height - 620) * 0.25));
+  const x = Math.max(
+    12,
+    Math.min(app.defaultPosition.x + extraX, screenSize.width - effectiveWidth - 12)
   );
+  const y = Math.max(
+    12,
+    Math.min(app.defaultPosition.y + extraY, Math.max(12, workHeight - 180))
+  );
+  return { x, y };
 }
 
 export default function App() {
-  const [scale, setScale] = useState<number>(getInitialScale);
+  const screenRef = useRef<HTMLDivElement | null>(null);
+  const [screenSize, setScreenSize] = useState(getInitialScreenSize);
   const [selectedIcon, setSelectedIcon] = useState<WindowId | null>(null);
   const [openWindows, setOpenWindows] = useState<OpenWindowState[]>([]);
   const [activeWindowId, setActiveWindowId] = useState<WindowId | null>(null);
   const [topZIndex, setTopZIndex] = useState<number>(10);
   const [isStartOpen, setIsStartOpen] = useState<boolean>(false);
   const [recycleMessage, setRecycleMessage] = useState<string | null>(null);
-  const { balloons, handleHeroEnter, handleHeroLeave, removeBalloon } =
-    useHeroBalloons();
+  const [isHeroHovered, setIsHeroHovered] = useState<boolean>(false);
+  const { bubbles, spawnBubbles, burstBubble, removeBubble } = useBubbles();
 
   useEffect(() => {
-    const handleResize = () => {
-      setScale(
-        Math.min(
-          window.innerWidth / STAGE_WIDTH,
-          window.innerHeight / STAGE_HEIGHT,
-          1.15
-        )
-      );
+    const el = screenRef.current;
+    if (!el) return;
+
+    const updateSize = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setScreenSize({
+          width: Math.round(rect.width),
+          height: Math.round(rect.height),
+        });
+      }
     };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+
+    updateSize();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(updateSize);
+      observer.observe(el);
+      return () => observer.disconnect();
+    }
+
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
   }, []);
 
   const openOrFocusWindow = (id: WindowId) => {
@@ -74,7 +107,7 @@ export default function App() {
           id,
           isMinimized: false,
           isMaximized: false,
-          position: { ...app.defaultPosition },
+          position: getResponsivePosition(app, screenSize),
           zIndex: nextZ,
         },
       ];
@@ -188,34 +221,55 @@ export default function App() {
         setIsStartOpen(false);
       }}
     >
-      <div
-        className="crt-stage-wrap"
-        style={{
-          width: STAGE_WIDTH * scale,
-          height: STAGE_HEIGHT * scale,
-        }}
-      >
-        <div
-          className="crt-stage"
-          style={{ transform: `scale(${scale})` }}
-        >
-          <div className="crt-screen">
+      <div className="crt-frame">
+        <div className="crt-bezel-well">
+          <div className="crt-screen" ref={screenRef}>
+            <img
+              src={xpWallpaper}
+              alt=""
+              className="xp-wallpaper-layer xp-wallpaper-layer--bg"
+              draggable={false}
+            />
+            <img
+              src={billGatesPeek}
+              alt=""
+              className={`xp-wallpaper-layer xp-wallpaper-layer--gates ${
+                isHeroHovered ? 'is-peeking' : ''
+              }`}
+              draggable={false}
+            />
+            <img
+              src={xpHillForeground}
+              alt=""
+              className="xp-wallpaper-layer xp-wallpaper-layer--hill"
+              draggable={false}
+            />
+
             <div
               className="xp-hero"
-              onMouseEnter={handleHeroEnter}
-              onMouseLeave={handleHeroLeave}
+              onMouseEnter={() => setIsHeroHovered(true)}
+              onMouseLeave={() => setIsHeroHovered(false)}
             >
               <h1 className="xp-hero__title">My Portfolio</h1>
-              <div className="xp-hero__meta">
-                <span>Yash Asthana</span>
-                <span>2026</span>
-              </div>
+              <p className="xp-hero__meta">Yash Asthana · 2026</p>
             </div>
 
-            <HeroBalloons
-              balloons={balloons}
-              onBalloonComplete={removeBalloon}
-            />
+            <button
+              type="button"
+              className="xp-desktop-icon xp-desktop-icon--top-right"
+              onClick={(e) => {
+                e.stopPropagation();
+                setSelectedIcon(null);
+                spawnBubbles();
+              }}
+            >
+              <span className="xp-desktop-icon__glyph">
+                <span className="xp-bubble-icon" aria-hidden="true" />
+              </span>
+              <span className="xp-desktop-icon__label">
+                <span className="xp-desktop-icon__label-line">Bubbles</span>
+              </span>
+            </button>
 
             <nav className="xp-desktop-icons" aria-label="Desktop Shortcuts">
               {DESKTOP_APPS.map((app) => (
@@ -229,6 +283,12 @@ export default function App() {
               ))}
             </nav>
 
+            <BubbleLayer
+              bubbles={bubbles}
+              onBurst={burstBubble}
+              onExpire={removeBubble}
+            />
+
             {openWindows.map((win) => {
               if (win.isMinimized) return null;
               const config = DESKTOP_APPS.find((item) => item.id === win.id);
@@ -239,6 +299,7 @@ export default function App() {
                   key={win.id}
                   config={config}
                   state={win}
+                  viewport={screenSize}
                   isActive={activeWindowId === win.id}
                   onFocus={() => focusWindow(win.id)}
                   onMinimize={() => minimizeWindow(win.id)}
@@ -276,13 +337,34 @@ export default function App() {
               />
             </div>
           </div>
+        </div>
 
-          <img
-            src={crtMonitor}
-            alt="Retro CRT Monitor"
-            className="crt-bezel"
-            draggable={false}
-          />
+        <div className="crt-chin" aria-hidden="true">
+          <div className="crt-chin__plate" />
+          <div className="crt-chin__controls">
+            <span className="crt-chin__led" />
+            <svg
+              className="crt-chin__power-icon"
+              width="10"
+              height="10"
+              viewBox="0 0 12 12"
+              fill="none"
+            >
+              <path
+                d="M6 1.5V5.5"
+                stroke="#5c5a4e"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M3.4 3.1C2.3 3.9 1.7 5.1 1.7 6.5C1.7 8.8 3.6 10.6 6 10.6C8.4 10.6 10.3 8.8 10.3 6.5C10.3 5.1 9.7 3.9 8.6 3.1"
+                stroke="#5c5a4e"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+              />
+            </svg>
+            <span className="crt-chin__power-btn" />
+          </div>
         </div>
       </div>
     </main>

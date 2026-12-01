@@ -17,18 +17,27 @@ export interface BubbleItem {
   isBursting: boolean;
 }
 
-function createBubble(id: number, index: number, total: number): BubbleItem {
+function createBubble(
+  id: number,
+  index: number,
+  total: number,
+  screenHeight: number
+): BubbleItem {
   const spread = 14 + (index / Math.max(1, total - 1)) * 72;
   const jitterX = (Math.random() - 0.5) * 10;
+  const yPercent = 24 + Math.random() * 50;
+  const sizePx = 72 + Math.round(Math.random() * 42);
+  const maxFloatUp = Math.min(180, Math.round(screenHeight * 0.25));
+
   return {
     id,
     xPercent: Math.max(12, Math.min(86, spread + jitterX)),
-    yPercent: 22 + Math.random() * 52,
-    sizePx: 72 + Math.round(Math.random() * 42),
-    dxPx: Math.round((Math.random() - 0.5) * 150),
-    dyPx: -Math.round(65 + Math.random() * 115),
-    durationMs: 2350 + Math.round(Math.random() * 250),
-    delayMs: index * 45,
+    yPercent,
+    sizePx,
+    dxPx: Math.round((Math.random() - 0.5) * 180),
+    dyPx: -Math.round(70 + Math.random() * maxFloatUp),
+    durationMs: 5000 + Math.round(Math.random() * 200),
+    delayMs: index * 40,
     isBursting: false,
   };
 }
@@ -38,11 +47,11 @@ export function useBubbles() {
   const nextIdRef = useRef(1);
   const burstTimersRef = useRef<number[]>([]);
 
-  const spawnBubbles = useCallback(() => {
+  const spawnBubbles = useCallback((screenHeight = 720) => {
     const count = 8;
     const batch: BubbleItem[] = [];
     for (let i = 0; i < count; i += 1) {
-      batch.push(createBubble(nextIdRef.current++, i, count));
+      batch.push(createBubble(nextIdRef.current++, i, count, screenHeight));
     }
     setBubbles((prev) => {
       const combined = [...prev, ...batch];

@@ -234,7 +234,7 @@ export default function App() {
               src={billGatesPeek}
               alt=""
               className={`xp-wallpaper-layer xp-wallpaper-layer--gates ${
-                isHeroHovered ? 'is-peeking' : ''
+                isHeroHovered && bubbles.length === 0 ? 'is-peeking' : ''
               }`}
               draggable={false}
             />
@@ -260,7 +260,7 @@ export default function App() {
               onClick={(e) => {
                 e.stopPropagation();
                 setSelectedIcon(null);
-                spawnBubbles();
+                spawnBubbles(screenSize.height);
               }}
             >
               <span className="xp-desktop-icon__glyph">

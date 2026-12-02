@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import billGatesPeek from './assets/bill-gates-peek.png';
 import crtScanlines from './assets/crt-scanlines.png';
 import xpHillForeground from './assets/xp-hill-foreground.png';
 import xpWallpaper from './assets/xp-wallpaper.jpg';
 import { BubbleLayer, useBubbles } from './components/BubblePopper';
 import { DesktopIcon } from './components/DesktopIcon';
+import { MorphingHeroText } from './components/MorphingHeroText';
 import { Taskbar } from './components/Taskbar';
+import { XpBootScreen } from './components/XpBootScreen';
 import { XpWindow } from './components/XpWindow';
 import { AboutMeContent } from './components/windows/AboutMeContent';
 import { ContactContent } from './components/windows/ContactContent';
@@ -57,7 +59,18 @@ export default function App() {
   const [isStartOpen, setIsStartOpen] = useState<boolean>(false);
   const [recycleMessage, setRecycleMessage] = useState<string | null>(null);
   const [isHeroHovered, setIsHeroHovered] = useState<boolean>(false);
+  const [bootState, setBootState] = useState<'booting' | 'fading' | 'done'>(
+    'booting'
+  );
   const { bubbles, spawnBubbles, burstBubble, removeBubble } = useBubbles();
+
+  const handleBootFadeStart = useCallback(() => {
+    setBootState('fading');
+  }, []);
+
+  const handleBootComplete = useCallback(() => {
+    setBootState('done');
+  }, []);
 
   useEffect(() => {
     const el = screenRef.current;
@@ -250,8 +263,7 @@ export default function App() {
               onMouseEnter={() => setIsHeroHovered(true)}
               onMouseLeave={() => setIsHeroHovered(false)}
             >
-              <h1 className="xp-hero__title">My Portfolio</h1>
-              <p className="xp-hero__meta">Yash Asthana · 2026</p>
+              <MorphingHeroText active={bootState !== 'booting'} />
             </div>
 
             <button
@@ -321,6 +333,14 @@ export default function App() {
               onSelectTaskTab={handleTaskTabClick}
               onLaunchFromStart={openOrFocusWindow}
             />
+
+            {bootState !== 'done' && (
+              <XpBootScreen
+                isFading={bootState === 'fading'}
+                onFadeStart={handleBootFadeStart}
+                onComplete={handleBootComplete}
+              />
+            )}
 
             <div className="crt-overlay" aria-hidden="true">
               <img

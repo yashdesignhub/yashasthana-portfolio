@@ -198,46 +198,52 @@ body,
   left: 50%;
   top: calc(50% - 20px);
   transform: translate(-50%, -50%);
-  max-width: calc(100% - 32px);
+  width: min(760px, calc(100% - 32px));
+  height: clamp(64px, 10vw, 104px);
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: clamp(10px, 1.8vw, 17px);
+  justify-content: center;
   z-index: 3;
   pointer-events: auto;
   user-select: none;
   cursor: default;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.26))
+    drop-shadow(0 1px 2px rgba(0, 0, 0, 0.38));
   transition: filter 220ms ease;
 }
 
 .xp-hero:hover {
-  filter: drop-shadow(0 4px 18px rgba(255, 255, 255, 0.25));
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.26))
+    drop-shadow(0 4px 18px rgba(255, 255, 255, 0.25));
 }
 
-.xp-hero__title {
-  margin: 0;
-  font-size: clamp(32px, 6.2vw, 72px);
-  font-weight: 500;
-  line-height: normal;
-  color: #ffffff;
-  white-space: nowrap;
-  text-shadow:
-    0 2px 10px rgba(0, 0, 0, 0.45),
-    0 1px 2px rgba(0, 0, 0, 0.65);
+.xp-morph-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }
 
-.xp-hero__meta {
+.xp-hero__morph-stage {
+  position: relative;
   margin: 0;
-  font-size: clamp(16px, 2.8vw, 34px);
-  font-weight: 500;
-  line-height: normal;
-  color: #ffffff;
-  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  filter: url(#xp-gooey-threshold) blur(0.35px);
+}
+
+.xp-hero__morph-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
   text-align: center;
-  text-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.45),
-    0 1px 2px rgba(0, 0, 0, 0.65);
+  font-size: clamp(28px, 5.4vw, 68px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+  white-space: nowrap;
 }
 
 /* Top-Right Bubble Desktop Icon & Interactive Liquid-Glass Bubbles */
@@ -1806,12 +1812,6 @@ body,
 
   .xp-hero {
     top: 63%;
-    align-items: center;
-    text-align: center;
-  }
-
-  .xp-hero__meta {
-    justify-content: center;
   }
 
   .xp-start-btn {
@@ -1839,4 +1839,166 @@ body,
   .xp-hero {
     left: 56%;
   }
+}
+
+/* Windows XP Startup / Boot Screen */
+.xp-boot {
+  position: absolute;
+  inset: 0;
+  z-index: 38;
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 1;
+  transition: opacity 450ms ease;
+}
+
+.xp-boot.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.xp-boot__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(20px, 4vh, 34px);
+  max-width: 100%;
+}
+
+.xp-boot__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2vh, 16px);
+}
+
+.xp-boot__flag {
+  width: clamp(56px, 9vw, 84px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.08));
+}
+
+.xp-boot__wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.xp-boot__microsoft {
+  font-size: clamp(11px, 1.5vw, 14px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #e8ecf4;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.xp-boot__reg {
+  font-size: 0.65em;
+  margin-left: 1px;
+}
+
+.xp-boot__windows-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 3px;
+  line-height: 1;
+}
+
+.xp-boot__windows {
+  font-size: clamp(28px, 4.8vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.xp-boot__xp {
+  font-size: clamp(15px, 2.5vw, 24px);
+  font-weight: 700;
+  color: #ff6a13;
+  margin-top: -2px;
+}
+
+.xp-boot__progress {
+  margin-top: clamp(6px, 1.5vh, 14px);
+}
+
+.xp-boot__track {
+  width: clamp(150px, 22vw, 186px);
+  height: 14px;
+  padding: 2px 3px;
+  border: 1.5px solid #9fa5b0;
+  border-radius: 4px;
+  background: #000000;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.xp-boot__blocks {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  width: 34px;
+  animation: xp-boot-sweep 1.25s linear infinite;
+}
+
+.xp-boot__block {
+  flex: 1;
+  height: 100%;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #9ad0ff 0%, #3d84f7 45%, #1d51c9 100%);
+  box-shadow: 0 0 4px rgba(72, 148, 255, 0.6);
+}
+
+.xp-boot__block--1 {
+  opacity: 0.65;
+}
+
+.xp-boot__block--2 {
+  opacity: 0.9;
+}
+
+.xp-boot__block--3 {
+  opacity: 1;
+}
+
+@keyframes xp-boot-sweep {
+  0% {
+    transform: translateX(-42px);
+  }
+  100% {
+    transform: translateX(194px);
+  }
+}
+
+.xp-boot__message {
+  margin: 0;
+  font-size: clamp(11px, 1.4vw, 13px);
+  color: #b8c0cc;
+  text-align: center;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+.xp-boot__footer {
+  position: absolute;
+  left: clamp(14px, 3vw, 28px);
+  right: clamp(14px, 3vw, 28px);
+  bottom: clamp(12px, 2.4vh, 22px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(9.5px, 1.1vw, 11px);
+  color: #7e8592;
+}
+
+.xp-boot__footer-brand {
+  font-weight: 500;
 }

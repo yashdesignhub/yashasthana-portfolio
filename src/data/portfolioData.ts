@@ -5,6 +5,8 @@ import toolJittr from '../assets/tool-jittr.png';
 import toolProtopie from '../assets/tool-protopie.png';
 import toolClaude from '../assets/tool-claude.png';
 import toolChatgpt from '../assets/tool-chatgpt.png';
+import toolLovable from '../assets/tool-lovable.svg';
+import toolAntigravity from '../assets/tool-antigravity.svg';
 import type { DesktopAppConfig } from '../types/desktop';
 
 export const DESKTOP_APPS: DesktopAppConfig[] = [
@@ -26,10 +28,10 @@ export const DESKTOP_APPS: DesktopAppConfig[] = [
     taskbarLabel: '📁 My Tools',
     windowTitle: 'My Tools – Yash Asthana',
     iconImage: myToolsIcon,
-    width: 380,
+    width: 420,
     defaultPosition: { x: 120, y: 150 },
     menuItems: ['File', 'Edit', 'View', 'Help'],
-    statusText: '6 AI-Driven Skills',
+    statusText: '8 AI-Driven Skills',
   },
   {
     id: 'about-me',
@@ -148,6 +150,8 @@ export const TOOL_ITEMS: ToolItem[] = [
   { name: 'Protopie', image: toolProtopie },
   { name: 'Claude AI', image: toolClaude },
   { name: 'ChatGpt', image: toolChatgpt },
+  { name: 'Lovable', image: toolLovable },
+  { name: 'Antigravity', image: toolAntigravity },
 ];
 
 export const ABOUT_SKILLS_ROWS: string[][] = [

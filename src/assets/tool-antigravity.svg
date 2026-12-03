@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" fill="#121317" />
+  <defs>
+    <linearGradient id="ag-wing-grad" x1="28" y1="22" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A8CEFF" />
+      <stop offset="48%" stop-color="#537FC4" />
+      <stop offset="100%" stop-color="#3B62A8" />
+    </linearGradient>
+    <linearGradient id="ag-highlight-grad" x1="48" y1="24" x2="88" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDFDFE" />
+      <stop offset="100%" stop-color="#7AB2FF" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M64 22C70.5 22 75.5 26.8 79.2 35.8L102.5 96.5C104.2 100.9 101 105.5 96.2 105.5H89.4C84.2 105.5 80.2 102.4 77.6 96.2C73.4 86.2 69.2 79.8 64 79.8C58.8 79.8 54.6 86.2 50.4 96.2C47.8 102.4 43.8 105.5 38.6 105.5H31.8C27 105.5 23.8 100.9 25.5 96.5L48.8 35.8C52.5 26.8 57.5 22 64 22Z"
+    fill="url(#ag-wing-grad)"
+  />
+  <path
+    d="M64 26.5C68.2 26.5 71.8 30.2 74.6 37.2L89.5 76.2C81.8 69.4 73.2 65.5 64 65.5C54.8 65.5 46.2 69.4 38.5 76.2L53.4 37.2C56.2 30.2 59.8 26.5 64 26.5Z"
+    fill="url(#ag-highlight-grad)"
+    fill-opacity="0.28"
+  />
+  <circle cx="64" cy="49" r="6.5" fill="#FDFDFE" />
+</svg>

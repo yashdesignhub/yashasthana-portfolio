@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" fill="#FCFBF8" />
+  <defs>
+    <linearGradient id="lovable-grad-main" x1="22" y1="18" x2="106" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4E2A" />
+      <stop offset="35%" stop-color="#FF0178" />
+      <stop offset="68%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#4B73FF" />
+    </linearGradient>
+    <radialGradient id="lovable-glow-warm" cx="35%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#FFA517" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#FF6D1B" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#FF0178" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="lovable-glow-cool" cx="72%" cy="62%" r="55%">
+      <stop offset="0%" stop-color="#4E93FF" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="#4B73FF" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#4B73FF" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="lovable-heart-clip">
+      <path d="M64 106C62.2 106 20 78.6 20 47.4C20 32.1 32.1 21 46.2 21C54.9 21 60.8 25.3 64 30.6C67.2 25.3 73.1 21 81.8 21C95.9 21 108 32.1 108 47.4C108 78.6 65.8 106 64 106Z" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#lovable-heart-clip)">
+    <rect x="16" y="16" width="96" height="96" fill="url(#lovable-grad-main)" />
+    <rect x="16" y="16" width="96" height="96" fill="url(#lovable-glow-warm)" />
+    <rect x="16" y="16" width="96" height="96" fill="url(#lovable-glow-cool)" />
+  </g>
+</svg>

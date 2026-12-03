@@ -7,7 +7,8 @@ export type WindowId =
   | 'resume'
   | 'contact'
   | 'recycle-bin'
-  | 'internet-explorer';
+  | 'internet-explorer'
+  | 'read-me';
 
 export interface DesktopAppConfig {
   id: WindowId;

@@ -80,11 +80,25 @@ export const DESKTOP_APPS: DesktopAppConfig[] = [
     id: 'internet-explorer',
     desktopLabel: ['Internet', 'Explorer'],
     taskbarLabel: '🌐 Internet',
-    windowTitle: 'Yash Asthana – Internet Explorer',
+    windowTitle: 'Yash Asthana | LinkedIn – Microsoft Internet Explorer',
     iconEmoji: '🌐',
-    width: 360,
-    defaultPosition: { x: 160, y: 120 },
-    statusText: 'Done | 🔒 Internet',
+    width: 480,
+    bodyHeight: 460,
+    defaultPosition: { x: 180, y: 44 },
+    menuItems: ['File', 'Edit', 'View', 'Favorites', 'Tools', 'Help'],
+    statusText: 'Done | 🔒 https://www.linkedin.com/in/yashasthanaa/',
+  },
+  {
+    id: 'read-me',
+    desktopLabel: ['DONT READ'],
+    taskbarLabel: '📄 DONT READ.txt',
+    windowTitle: 'DONT READ.txt – Notepad',
+    iconEmoji: '📄',
+    width: 500,
+    bodyHeight: 420,
+    defaultPosition: { x: 210, y: 54 },
+    menuItems: ['File', 'Edit', 'Format', 'View', 'Help'],
+    statusText: 'Ln 1, Col 1  |  DONT READ.txt',
   },
 ];
 
@@ -337,3 +351,54 @@ export const CONTACT_METHODS = [
 ];
 
 export const BEHANCE_URL = 'https://www.behance.net/yashasthana';
+
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/yashasthanaa/';
+
+export const LINKEDIN_PREVIEW = {
+  name: 'Yash Asthana',
+  headline: 'Product Designer | UI UX Designer',
+  location: 'Lucknow, India · 4+ Years Experience',
+  currentOrg: 'Helpee Elder Care',
+  education: 'Ramaiah Institute of Technology · Nextleap',
+  about:
+    'Product Designer with 4 years of experience designing web and mobile products from research to high-fidelity prototypes. Skilled at translating user insights into intuitive interfaces that improve usability, engagement, and product outcomes.',
+  highlights: [
+    {
+      role: 'Product Designer',
+      company: 'Helpee Elder Care',
+      period: 'July 2026 – Present',
+    },
+    {
+      role: 'Freelance Product Designer',
+      company: 'Web & Mobile Products',
+      period: 'May 2025 – July 2026',
+    },
+    {
+      role: 'UI/UX Design Intern',
+      company: 'Wyreflow Technologies',
+      period: 'Nov 2024 – Feb 2025',
+    },
+  ],
+  skills: [
+    'Product Design',
+    'UX Research',
+    'Interaction Design',
+    'Figma',
+    'Prototyping',
+    'Design Systems',
+  ],
+};
+
+export const READ_ME_PARAGRAPHS: string[] = [
+  'oh, hello.',
+  "Well, look at you. Exploring folders on a stranger's computer.",
+  "I'm Yash. A product designer who enjoys making digital experiences feel a little more human, a little less complicated, and occasionally, a little more fun than they need to be.",
+  "I'm fascinated by how people interact with things, why certain experiences just feel right, and how a tiny detail can make someone remember an entire product.",
+  "Outside of work, I have a soft spot for good music, beautiful typography, the internet's more interesting corners, nostalgic technology and anything with a little character.",
+  'I enjoy discovering things, collecting references, asking too many questions (usually the right ones), and finding inspiration in places that probably have nothing to do with design.',
+  "I also think the internet was a much more interesting place when websites had personality. Maybe that's why this entire portfolio looks like it belongs on a computer from 2001.",
+  'Anyway, I could tell you more, but that would defeat the purpose of having a secret note in the first place.',
+  "Thanks for stopping by. It's nice to know someone still opens folders instead of just staring at them.",
+  '— Yash',
+  "P.S. You didn't find this by accident. You're just naturally curious. I like that.",
+];

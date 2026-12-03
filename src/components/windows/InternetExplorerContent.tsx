@@ -1,5 +1,5 @@
-import behanceLogo from '../../assets/behance-logo.png';
-import { BEHANCE_URL } from '../../data/portfolioData';
+import aboutPortrait from '../../assets/about-portrait.png';
+import { LINKEDIN_PREVIEW, LINKEDIN_URL } from '../../data/portfolioData';
 
 export function InternetExplorerContent() {
   return (
@@ -8,16 +8,16 @@ export function InternetExplorerContent() {
         <span className="win-ie__address-label">Address:</span>
         <div className="win-ie__address-input">
           <a
-            href={BEHANCE_URL}
+            href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="win-ie__address-link"
           >
-            {BEHANCE_URL}
+            {LINKEDIN_URL}
           </a>
         </div>
         <a
-          href={BEHANCE_URL}
+          href={LINKEDIN_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="xp-btn win-ie__go-btn"
@@ -26,33 +26,97 @@ export function InternetExplorerContent() {
         </a>
       </div>
 
-      <div className="win-ie__page">
-        <div className="win-ie__content">
-          <div className="win-ie__logo-wrap">
-            <img
-              src={behanceLogo}
-              alt="Behance"
-              width={36}
-              height={36}
-              className="win-ie__logo"
-              draggable={false}
-            />
+      <div className="win-li">
+        <header className="win-li__topbar">
+          <div className="win-li__topbar-left">
+            <span className="win-li__logo" aria-hidden="true">
+              in
+            </span>
+            <span className="win-li__search-mock" aria-hidden="true">
+              🔍 {LINKEDIN_PREVIEW.name}
+            </span>
           </div>
-          <h2 className="win-ie__brand">Behance</h2>
-          <p className="win-ie__tagline">
-            Your one-stop destination for thoughtful product design
-          </p>
-          <div className="win-ie__notice">
-            <p>ℹ️ This page best viewed in Internet Explorer 6.0 at</p>
-            <p>1024×768 resolution</p>
+          <div className="win-li__nav" aria-hidden="true">
+            <span className="win-li__nav-item is-active">Profile</span>
+            <span className="win-li__nav-item">Network</span>
+            <span className="win-li__nav-item">Jobs</span>
           </div>
+        </header>
+
+        <div className="win-li__feed">
+          <section className="win-li__card win-li__profile-card">
+            <div className="win-li__banner" aria-hidden="true" />
+            <div className="win-li__profile-body">
+              <div className="win-li__avatar-wrap">
+                <img
+                  src={aboutPortrait}
+                  alt={LINKEDIN_PREVIEW.name}
+                  className="win-li__avatar"
+                  draggable={false}
+                />
+              </div>
+
+              <div className="win-li__intro">
+                <div className="win-li__name-row">
+                  <h2 className="win-li__name">{LINKEDIN_PREVIEW.name}</h2>
+                  <span className="win-li__badge">Product Designer</span>
+                </div>
+                <p className="win-li__headline">{LINKEDIN_PREVIEW.headline}</p>
+                <p className="win-li__location">{LINKEDIN_PREVIEW.location}</p>
+                <div className="win-li__orgs">
+                  <span>🏢 {LINKEDIN_PREVIEW.currentOrg}</span>
+                  <span>🎓 {LINKEDIN_PREVIEW.education}</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="win-li__card win-li__section">
+            <h3 className="win-li__section-title">About</h3>
+            <p className="win-li__about-text">{LINKEDIN_PREVIEW.about}</p>
+          </section>
+
+          <section className="win-li__card win-li__section">
+            <h3 className="win-li__section-title">Experience</h3>
+            <div className="win-li__exp-list">
+              {LINKEDIN_PREVIEW.highlights.map((item) => (
+                <div key={`${item.role}-${item.period}`} className="win-li__exp-item">
+                  <div className="win-li__exp-icon" aria-hidden="true">
+                    💼
+                  </div>
+                  <div className="win-li__exp-info">
+                    <strong className="win-li__exp-role">{item.role}</strong>
+                    <span className="win-li__exp-company">{item.company}</span>
+                    <span className="win-li__exp-period">{item.period}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="win-li__card win-li__section">
+            <h3 className="win-li__section-title">Top Skills</h3>
+            <div className="win-li__skills">
+              {LINKEDIN_PREVIEW.skills.map((skill) => (
+                <span key={skill} className="win-about__tag">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <div className="win-li__cta-wrap">
           <a
-            href={BEHANCE_URL}
+            href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="xp-btn win-ie__cta"
+            className="win-li__cta"
           >
-            📁 View Portfolio
+            <span className="win-li__cta-badge" aria-hidden="true">
+              in
+            </span>
+            <span>View Full LinkedIn Profile</span>
           </a>
         </div>
       </div>

@@ -89,7 +89,10 @@ function pickUnusedEntry(
   return available[Math.floor(Math.random() * available.length)];
 }
 
-export function useClippyController(isDesktopReady: boolean) {
+export function useClippyController(
+  isDesktopReady: boolean,
+  isSuppressed = false
+) {
   const initialSession = useRef<ClippySessionState | null>(null);
   if (initialSession.current === null) {
     initialSession.current = readSessionState();
@@ -104,6 +107,9 @@ export function useClippyController(isDesktopReady: boolean) {
 
   const moodRef = useRef<ClippyMoodState>('hidden');
   const speechRef = useRef<string | null>(null);
+  const suppressedRef = useRef<boolean>(isSuppressed);
+  suppressedRef.current = isSuppressed;
+  const desktopReadyAtRef = useRef<number | null>(null);
   const sequenceTimersRef = useRef<number[]>([]);
   const introTimerRef = useRef<number | null>(null);
   const sleepTimerRef = useRef<number | null>(null);
@@ -145,7 +151,7 @@ export function useClippyController(isDesktopReady: boolean) {
       entry: ClippyDialogueEntry,
       options?: { lookFirst?: boolean; isUnsolicited?: boolean }
     ) => {
-      if (sessionRef.current.dismissed) return;
+      if (sessionRef.current.dismissed || suppressedRef.current) return;
       clearSequenceTimers();
 
       const now = Date.now();
@@ -196,6 +202,7 @@ export function useClippyController(isDesktopReady: boolean) {
       const now = Date.now();
       if (
         sessionRef.current.dismissed ||
+        suppressedRef.current ||
         moodRef.current !== 'hidden' ||
         speechRef.current !== null ||
         now - lastSilentPeekAtRef.current < SILENT_PEEK_COOLDOWN_MS
@@ -225,7 +232,7 @@ export function useClippyController(isDesktopReady: boolean) {
           : [...prev.discoveredTriggers, triggerId],
       }));
 
-      if (speechRef.current !== null) return;
+      if (speechRef.current !== null || suppressedRef.current) return;
 
       const now = Date.now();
       const canSpeak = now - updated.lastBubbleAt >= MIN_BUBBLE_INTERVAL_MS;
@@ -305,9 +312,23 @@ export function useClippyController(isDesktopReady: boolean) {
     setSpeechSynced,
   ]);
 
+  // Hide Clippy immediately whenever suppressed (e.g., while icon snap-back toast is active)
+  useEffect(() => {
+    if (!isSuppressed) return;
+    if (moodRef.current !== 'hidden' && moodRef.current !== 'hiding') {
+      clearSequenceTimers();
+      setSpeechSynced(null);
+      setMoodSynced('hiding');
+      scheduleStep(450, () => setMoodSynced('hidden'));
+    }
+  }, [clearSequenceTimers, isSuppressed, scheduleStep, setMoodSynced, setSpeechSynced]);
+
   // Initial appearance ~10s after desktop becomes visible
   useEffect(() => {
-    if (!isDesktopReady || isDismissed) return;
+    if (!isDesktopReady || isDismissed || isSuppressed) return;
+    if (desktopReadyAtRef.current === null) {
+      desktopReadyAtRef.current = Date.now();
+    }
     const session = sessionRef.current;
     if (
       session.hasIntroduced ||
@@ -316,10 +337,14 @@ export function useClippyController(isDesktopReady: boolean) {
       return;
     }
 
+    const elapsed = Date.now() - desktopReadyAtRef.current;
+    const delayMs = Math.max(1200, INITIAL_APPEARANCE_MS - elapsed);
+
     introTimerRef.current = window.setTimeout(() => {
       if (
         sessionRef.current.dismissed ||
         sessionRef.current.hasIntroduced ||
+        suppressedRef.current ||
         speechRef.current !== null
       ) {
         return;
@@ -328,7 +353,7 @@ export function useClippyController(isDesktopReady: boolean) {
         lookFirst: true,
         isUnsolicited: true,
       });
-    }, INITIAL_APPEARANCE_MS);
+    }, delayMs);
 
     return () => {
       if (introTimerRef.current !== null) {
@@ -336,7 +361,7 @@ export function useClippyController(isDesktopReady: boolean) {
         introTimerRef.current = null;
       }
     };
-  }, [isDesktopReady, isDismissed, runSpeechAppearance]);
+  }, [isDesktopReady, isDismissed, isSuppressed, runSpeechAppearance]);
 
   // Inactivity sleep behavior (~30s) & wake-up on activity (no speech bubble)
   useEffect(() => {
@@ -359,6 +384,7 @@ export function useClippyController(isDesktopReady: boolean) {
       sleepTimerRef.current = window.setTimeout(() => {
         if (
           sessionRef.current.dismissed ||
+          suppressedRef.current ||
           speechRef.current !== null ||
           moodRef.current !== 'hidden'
         ) {
@@ -408,6 +434,7 @@ export function useClippyController(isDesktopReady: boolean) {
       const session = sessionRef.current;
       if (
         session.dismissed ||
+        suppressedRef.current ||
         !session.hasIntroduced ||
         moodRef.current !== 'hidden' ||
         speechRef.current !== null

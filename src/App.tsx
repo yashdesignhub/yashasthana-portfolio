@@ -196,7 +196,7 @@ export default function App() {
     triggerEvent: triggerClippyEvent,
     dismissBubble: dismissClippyBubble,
     dismissClippy,
-  } = useClippyController(bootState === 'done');
+  } = useClippyController(bootState === 'done', trayToast !== null);
   const prevVisibleWindowsRef = useRef(0);
 
   const handleBootFadeStart = useCallback(() => {

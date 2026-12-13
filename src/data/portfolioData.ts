@@ -118,10 +118,10 @@ export const WORK_PROJECTS: WorkProject[] = [
     url: 'https://www.behance.net/gallery/246268171/Swiggy-Group-Mode-UX',
   },
   {
-    title: '🍕 Zomato UX Intervention',
+    title: '🍕 Zomato Menu-to-Meal',
     description:
       'Redesigning the food ordering experience to reduce decision fatigue. A deep dive into choice architecture, cognitive load, and micro-interaction design.',
-    url: 'https://www.behance.net/gallery/245496091/Zomato-Case-Study',
+    url: 'https://zomato-menu-to-meal.vercel.app/',
   },
   {
     title: '🌙 Twilight Transition – Instagram Sleep UX',
@@ -323,7 +323,7 @@ export const RESUME_DATA = {
     },
     {
       title: 'Menu to Meal | Zomato UX Redesign',
-      url: 'https://www.behance.net/gallery/245496091/Zomato-Case-Study',
+      url: 'https://zomato-menu-to-meal.vercel.app/',
       bullets: [
         'Created a UX solution to minimize user decision fatigue.',
         'Redesigned key flows (homepage, search, cart) to improve clarity and navigation.',

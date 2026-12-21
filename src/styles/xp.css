@@ -1222,6 +1222,13 @@ body,
   color: #666666;
 }
 
+.win-about__location {
+  margin: 2px 0 0;
+  font-size: 10.4px;
+  line-height: normal;
+  color: #555555;
+}
+
 .win-about__divider {
   width: calc(100% - 24px);
   margin: 0 auto 10px;
@@ -1266,24 +1273,6 @@ body,
   font-weight: 700;
   line-height: 20.4px;
   color: #222222;
-}
-
-.win-about__skills {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 2px 0;
-}
-
-.win-about__skills-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.win-about__skills-row--compact {
-  gap: 8px;
 }
 
 .win-about__tag {
@@ -1925,10 +1914,51 @@ body,
   color: #666666;
 }
 
+.win-li__exp-bullets {
+  margin: 4px 0 0;
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10.2px;
+  line-height: 1.45;
+  color: #2c2c2c;
+}
+
+.win-li__cert-link {
+  font-size: 10.8px;
+  font-weight: 700;
+  color: #0a66c2;
+  text-decoration: none;
+}
+
+.win-li__cert-link:hover {
+  text-decoration: underline;
+}
+
+.win-li__skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.win-li__skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.win-li__skill-heading {
+  margin: 0;
+  font-size: 10.4px;
+  font-weight: 700;
+  color: #1f3d7a;
+}
+
 .win-li__skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .win-li__cta-wrap {

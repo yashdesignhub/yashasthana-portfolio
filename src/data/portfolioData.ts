@@ -167,40 +167,8 @@ export const TOOL_ITEMS: ToolItem[] = [
   },
 ];
 
-export const ABOUT_SKILLS_ROWS: string[][] = [
-  ['UX Research', 'Interaction Design', 'Figma'],
-  ['Prototyping', 'Brand Identity', 'Usability Testing'],
-  ['Wireframing', 'Design Systems', 'UI', 'UX'],
-];
-
-export const ABOUT_EDUCATION = [
-  {
-    degree: 'B.E. Civil Engineering',
-    school: 'Ramaiah Institute of Technology (2019 - 2023)',
-  },
-  {
-    degree: 'Product Design Fellowship',
-    school: 'NextLeap (Oct 2025 - Mar 2026)',
-  },
-];
-
-export const ABOUT_CERTIFICATES = [
-  {
-    label: 'Product Design Fellowship',
-    url: 'https://nextleap.app/certificates/verify/nlcert90xknn0a49z9mtpy',
-  },
-  {
-    label: 'AI-Driven Product Design',
-    url: 'https://www.linkedin.com/learning/certificates/7d25e4aaeb4ba116567e6399d14f90cc4d948c7b6b8e3b969cb2112702d1b4f5?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BO3CZRI8%2BTGSww2F7z9KxYw%3D%3D',
-  },
-  {
-    label: 'Google UX Design',
-    url: 'https://www.coursera.org/account/accomplishments/professional-cert/HTGJ9Q3N3GHG?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=prof',
-  },
-];
-
 export const RESUME_PDF_URL =
-  'https://drive.google.com/file/d/1hvxH_IyrQwZB2Ttm57rqj7j4gALUhO8t/view?usp=sharing';
+  'https://drive.google.com/file/d/1YvAiyAHYTGvrjthIHFy59tsE2FvlNCqU/view?usp=sharing';
 
 export interface ResumeSkillGroup {
   category: string;
@@ -409,38 +377,47 @@ export const BEHANCE_URL = 'https://www.behance.net/yashasthana';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/yashasthanaa/';
 
 export const LINKEDIN_PREVIEW = {
-  name: 'Yash Asthana',
-  headline: 'Product Designer | UI UX Designer',
-  location: 'Lucknow, India · 4+ Years Experience',
+  name: RESUME_DATA.name,
+  headline: RESUME_DATA.role,
+  location: RESUME_DATA.location,
   currentOrg: 'Helpee Elder Care',
-  education: 'Ramaiah Institute of Technology · NextLeap',
-  about:
-    'Product Designer with 4 years of experience designing web and mobile products from research to high-fidelity prototypes. Skilled at translating user insights into intuitive interfaces that improve usability, engagement, and product outcomes.',
-  highlights: [
+  education: 'NextLeap · Ramaiah Institute of Technology',
+  about: RESUME_DATA.summary,
+  experience: [
     {
       role: 'Product Designer',
       company: 'Helpee Elder Care',
-      period: 'July 2026 – Present',
+      period: RESUME_DATA.experience[0].period,
+      bullets: RESUME_DATA.experience[0].bullets,
     },
     {
       role: 'Freelance Product Designer',
       company: 'Web & Mobile Products',
-      period: 'May 2025 – July 2026',
+      period: RESUME_DATA.experience[1].period,
+      bullets: RESUME_DATA.experience[1].bullets,
     },
     {
       role: 'UI/UX Design Intern',
       company: 'Wyreflow Technologies',
-      period: 'Nov 2024 – Feb 2025',
+      period: RESUME_DATA.experience[2].period,
+      bullets: RESUME_DATA.experience[2].bullets,
+    },
+    {
+      role: 'Graphics & UI/UX Designer',
+      company: 'Huemn',
+      period: RESUME_DATA.experience[3].period,
+      bullets: RESUME_DATA.experience[3].bullets,
+    },
+    {
+      role: 'Freelance UI/UX Designer',
+      company: 'Web & Mobile Interfaces',
+      period: RESUME_DATA.experience[4].period,
+      bullets: RESUME_DATA.experience[4].bullets,
     },
   ],
-  skills: [
-    'Product Design',
-    'UX Research',
-    'Interaction Design',
-    'Figma',
-    'Prototyping',
-    'Design Systems',
-  ],
+  skillGroups: RESUME_DATA.skills,
+  educationItems: RESUME_DATA.education,
+  certifications: RESUME_DATA.certificates,
 };
 
 export const READ_ME_PARAGRAPHS: string[] = [

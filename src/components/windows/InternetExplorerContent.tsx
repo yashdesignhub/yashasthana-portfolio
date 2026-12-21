@@ -79,8 +79,8 @@ export function InternetExplorerContent() {
           <section className="win-li__card win-li__section">
             <h3 className="win-li__section-title">Experience</h3>
             <div className="win-li__exp-list">
-              {LINKEDIN_PREVIEW.highlights.map((item) => (
-                <div key={`${item.role}-${item.period}`} className="win-li__exp-item">
+              {LINKEDIN_PREVIEW.experience.map((item) => (
+                <div key={`${item.role}-${item.company}-${item.period}`} className="win-li__exp-item">
                   <div className="win-li__exp-icon" aria-hidden="true">
                     💼
                   </div>
@@ -88,6 +88,13 @@ export function InternetExplorerContent() {
                     <strong className="win-li__exp-role">{item.role}</strong>
                     <span className="win-li__exp-company">{item.company}</span>
                     <span className="win-li__exp-period">{item.period}</span>
+                    {item.bullets.length > 0 && (
+                      <ul className="win-li__exp-bullets">
+                        {item.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </div>
               ))}
@@ -95,12 +102,69 @@ export function InternetExplorerContent() {
           </section>
 
           <section className="win-li__card win-li__section">
-            <h3 className="win-li__section-title">Top Skills</h3>
-            <div className="win-li__skills">
-              {LINKEDIN_PREVIEW.skills.map((skill) => (
-                <span key={skill} className="win-about__tag">
-                  {skill}
-                </span>
+            <h3 className="win-li__section-title">Education</h3>
+            <div className="win-li__exp-list">
+              {LINKEDIN_PREVIEW.educationItems.map((edu) => (
+                <div key={edu.degree} className="win-li__exp-item">
+                  <div className="win-li__exp-icon" aria-hidden="true">
+                    🎓
+                  </div>
+                  <div className="win-li__exp-info">
+                    <strong className="win-li__exp-role">{edu.school}</strong>
+                    <span className="win-li__exp-company">{edu.degree}</span>
+                    <span className="win-li__exp-period">{edu.period}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="win-li__card win-li__section">
+            <h3 className="win-li__section-title">
+              Licenses &amp; Certifications
+            </h3>
+            <div className="win-li__exp-list">
+              {LINKEDIN_PREVIEW.certifications.map((cert) => (
+                <div key={cert.label} className="win-li__exp-item">
+                  <div className="win-li__exp-icon" aria-hidden="true">
+                    📜
+                  </div>
+                  <div className="win-li__exp-info">
+                    {cert.url ? (
+                      <a
+                        href={cert.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="win-li__cert-link"
+                      >
+                        {cert.label}
+                      </a>
+                    ) : (
+                      <strong className="win-li__exp-role">{cert.label}</strong>
+                    )}
+                    {cert.issuer && (
+                      <span className="win-li__exp-company">{cert.issuer}</span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="win-li__card win-li__section">
+            <h3 className="win-li__section-title">Skills</h3>
+            <div className="win-li__skill-groups">
+              {LINKEDIN_PREVIEW.skillGroups.map((group) => (
+                <div key={group.category} className="win-li__skill-group">
+                  <h4 className="win-li__skill-heading">{group.category}</h4>
+                  <div className="win-li__skills">
+                    {group.items.map((skill) => (
+                      <span key={skill} className="win-about__tag">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </section>

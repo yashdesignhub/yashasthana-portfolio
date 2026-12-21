@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="figjam-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A259FF" />
+      <stop offset="100%" stop-color="#7C2AE8" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" fill="url(#figjam-bg)" />
+  <path
+    d="M28 30C28 26.7 30.7 24 34 24H94C97.3 24 100 26.7 100 30V78L76 102H34C30.7 102 28 99.3 28 96V30Z"
+    fill="#FFF8D6"
+  />
+  <path d="M76 78H100L76 102V78Z" fill="#F4C430" />
+  <path
+    d="M42 54C49 44 57 64 66 52C73 43 80 58 86 49"
+    stroke="#9747FF"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M42 74H66"
+    stroke="#C9B2FF"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+</svg>

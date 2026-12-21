@@ -22,6 +22,7 @@ import { NotepadContent } from './components/windows/NotepadContent';
 import { RecycleBinContent } from './components/windows/RecycleBinContent';
 import { ResumeContent } from './components/windows/ResumeContent';
 import { DESKTOP_APPS } from './data/portfolioData';
+import { buildWindowMenus } from './data/windowMenus';
 import type { DesktopAppConfig, OpenWindowState, WindowId } from './types/desktop';
 
 function getInitialScreenSize(): { width: number; height: number } {
@@ -185,6 +186,10 @@ export default function App() {
   const [isStartOpen, setIsStartOpen] = useState<boolean>(false);
   const [recycleMessage, setRecycleMessage] = useState<string | null>(null);
   const [isHeroHovered, setIsHeroHovered] = useState<boolean>(false);
+  const [showScanlines, setShowScanlines] = useState<boolean>(true);
+  const [showStatusBar, setShowStatusBar] = useState<boolean>(true);
+  const [notepadWordWrap, setNotepadWordWrap] = useState<boolean>(true);
+  const [notepadMonospace, setNotepadMonospace] = useState<boolean>(false);
   const [bootState, setBootState] = useState<'booting' | 'fading' | 'done'>(
     'booting'
   );
@@ -275,33 +280,39 @@ export default function App() {
     []
   );
 
-  const snapBackIcon = useCallback((id: DesktopIconId) => {
-    setIconPositions((prev) => {
-      const next = { ...prev };
-      delete next[id];
-      return next;
-    });
-
-    let nextIdx = Math.floor(Math.random() * ICON_SNAP_MESSAGES.length);
-    if (nextIdx === lastMessageIdxRef.current) {
-      nextIdx = (nextIdx + 1) % ICON_SNAP_MESSAGES.length;
-    }
-    lastMessageIdxRef.current = nextIdx;
-    const chosen = ICON_SNAP_MESSAGES[nextIdx];
-
+  const showTrayToast = useCallback((title: string, body: string) => {
     if (toastTimerRef.current !== null) {
       window.clearTimeout(toastTimerRef.current);
     }
     setTrayToast({
       id: toastIdRef.current++,
-      title: chosen.title,
-      body: chosen.body,
+      title,
+      body,
     });
     toastTimerRef.current = window.setTimeout(() => {
       setTrayToast(null);
       toastTimerRef.current = null;
     }, 3800);
   }, []);
+
+  const snapBackIcon = useCallback(
+    (id: DesktopIconId) => {
+      setIconPositions((prev) => {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      });
+
+      let nextIdx = Math.floor(Math.random() * ICON_SNAP_MESSAGES.length);
+      if (nextIdx === lastMessageIdxRef.current) {
+        nextIdx = (nextIdx + 1) % ICON_SNAP_MESSAGES.length;
+      }
+      lastMessageIdxRef.current = nextIdx;
+      const chosen = ICON_SNAP_MESSAGES[nextIdx];
+      showTrayToast(chosen.title, chosen.body);
+    },
+    [showTrayToast]
+  );
 
   const openOrFocusWindow = (id: WindowId) => {
     setIsStartOpen(false);
@@ -418,12 +429,6 @@ export default function App() {
     }
   };
 
-  const handleMenuAction = (id: WindowId, item: string) => {
-    if (id === 'recycle-bin' && item === 'Empty Recycle Bin') {
-      setRecycleMessage('Already squeaky clean!');
-    }
-  };
-
   const renderWindowContent = (id: WindowId) => {
     switch (id) {
       case 'my-work':
@@ -441,7 +446,12 @@ export default function App() {
       case 'internet-explorer':
         return <InternetExplorerContent />;
       case 'read-me':
-        return <NotepadContent />;
+        return (
+          <NotepadContent
+            wordWrap={notepadWordWrap}
+            monospace={notepadMonospace}
+          />
+        );
     }
   };
 
@@ -558,12 +568,36 @@ export default function App() {
                   state={win}
                   viewport={screenSize}
                   isActive={activeWindowId === win.id}
+                  showStatusBar={showStatusBar}
+                  menus={buildWindowMenus(win.id, {
+                    isMaximized: win.isMaximized,
+                    showScanlines,
+                    showStatusBar,
+                    notepadWordWrap,
+                    notepadMonospace,
+                    onMinimize: () => minimizeWindow(win.id),
+                    onToggleMaximize: () => toggleMaximizeWindow(win.id),
+                    onClose: () => closeWindow(win.id),
+                    onOpenWindow: openOrFocusWindow,
+                    onToggleScanlines: () => setShowScanlines((prev) => !prev),
+                    onToggleStatusBar: () => setShowStatusBar((prev) => !prev),
+                    onToggleNotepadWordWrap: () =>
+                      setNotepadWordWrap((prev) => !prev),
+                    onToggleNotepadMonospace: () =>
+                      setNotepadMonospace((prev) => !prev),
+                    onEmptyRecycleBin: () =>
+                      setRecycleMessage('Already squeaky clean!'),
+                    onLaunchBubbles: () => {
+                      spawnBubbles(screenSize.height);
+                      triggerClippyEvent('bubbles');
+                    },
+                    onNotify: showTrayToast,
+                  })}
                   onFocus={() => focusWindow(win.id)}
                   onMinimize={() => minimizeWindow(win.id)}
                   onToggleMaximize={() => toggleMaximizeWindow(win.id)}
                   onClose={() => closeWindow(win.id)}
                   onMove={(pos) => moveWindow(win.id, pos)}
-                  onMenuItemClick={(item) => handleMenuAction(win.id, item)}
                 >
                   {renderWindowContent(win.id)}
                 </XpWindow>
@@ -597,20 +631,22 @@ export default function App() {
               />
             )}
 
-            <div className="crt-overlay" aria-hidden="true">
-              <img
-                src={crtScanlines}
-                alt=""
-                className="crt-overlay__scanlines"
-                draggable={false}
-              />
-              <img
-                src={crtScanlines}
-                alt=""
-                className="crt-overlay__grain"
-                draggable={false}
-              />
-            </div>
+            {showScanlines && (
+              <div className="crt-overlay" aria-hidden="true">
+                <img
+                  src={crtScanlines}
+                  alt=""
+                  className="crt-overlay__scanlines"
+                  draggable={false}
+                />
+                <img
+                  src={crtScanlines}
+                  alt=""
+                  className="crt-overlay__grain"
+                  draggable={false}
+                />
+              </div>
+            )}
           </div>
         </div>
 

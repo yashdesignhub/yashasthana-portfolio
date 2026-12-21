@@ -36,3 +36,25 @@ export interface WindowContentProps {
   onStatusChange?: (status: string) => void;
   extraAction?: ReactNode;
 }
+
+export interface WindowMenuActionItem {
+  id: string;
+  label: string;
+  shortcut?: string;
+  checked?: boolean;
+  disabled?: boolean;
+  dividerBefore?: boolean;
+  action: () => void;
+}
+
+export type WindowMenuEntry =
+  | {
+      label: string;
+      kind: 'action';
+      action: () => void;
+    }
+  | {
+      label: string;
+      kind: 'dropdown';
+      items: WindowMenuActionItem[];
+    };

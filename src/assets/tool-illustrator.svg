@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" fill="#330000" />
+  <rect x="6" y="6" width="116" height="116" rx="14" stroke="#FF9A00" stroke-opacity="0.38" stroke-width="4" />
+  <text
+    x="64"
+    y="82"
+    text-anchor="middle"
+    fill="#FF9A00"
+    font-family="Inter, Arial, sans-serif"
+    font-size="56"
+    font-weight="800"
+    letter-spacing="-2"
+  >
+    Ai
+  </text>
+</svg>

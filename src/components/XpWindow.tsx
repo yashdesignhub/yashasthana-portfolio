@@ -1,6 +1,14 @@
-import { useRef } from 'react';
-import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
-import type { DesktopAppConfig, OpenWindowState } from '../types/desktop';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type {
+  KeyboardEvent as ReactKeyboardEvent,
+  PointerEvent as ReactPointerEvent,
+  ReactNode,
+} from 'react';
+import type {
+  DesktopAppConfig,
+  OpenWindowState,
+  WindowMenuEntry,
+} from '../types/desktop';
 
 const TASKBAR_HEIGHT = 41;
 
@@ -10,6 +18,8 @@ interface XpWindowProps {
   viewport: { width: number; height: number };
   isActive: boolean;
   statusOverride?: string;
+  showStatusBar?: boolean;
+  menus?: WindowMenuEntry[];
   onFocus: () => void;
   onMinimize: () => void;
   onToggleMaximize: () => void;
@@ -25,6 +35,8 @@ export function XpWindow({
   viewport,
   isActive,
   statusOverride,
+  showStatusBar = true,
+  menus,
   onFocus,
   onMinimize,
   onToggleMaximize,
@@ -33,6 +45,13 @@ export function XpWindow({
   onMenuItemClick,
   children,
 }: XpWindowProps) {
+  const [openMenuLabel, setOpenMenuLabel] = useState<string | null>(null);
+  const [dropdownShift, setDropdownShift] = useState<{
+    label: string;
+    x: number;
+  } | null>(null);
+  const menubarRef = useRef<HTMLDivElement | null>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
   const dragOrigin = useRef<{
     pointerX: number;
     pointerY: number;
@@ -53,8 +72,91 @@ export function XpWindow({
     Math.min(state.position.y, Math.max(0, workHeight - 60))
   );
 
+  const resolvedMenus: WindowMenuEntry[] =
+    menus ??
+    (config.menuItems ?? []).map((label) => ({
+      label,
+      kind: 'action',
+      action: () => onMenuItemClick?.(label),
+    }));
+
+  useEffect(() => {
+    if (!isActive) {
+      setOpenMenuLabel(null);
+    }
+  }, [isActive]);
+
+  useEffect(() => {
+    if (openMenuLabel === null) return;
+
+    const handlePointerDown = (e: globalThis.PointerEvent) => {
+      if (
+        menubarRef.current &&
+        !menubarRef.current.contains(e.target as Node)
+      ) {
+        setOpenMenuLabel(null);
+      }
+    };
+
+    const handleKeyDown = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenMenuLabel(null);
+      }
+    };
+
+    window.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [openMenuLabel]);
+
+  useLayoutEffect(() => {
+    if (!openMenuLabel || !dropdownRef.current || !menubarRef.current) {
+      setDropdownShift(null);
+      return;
+    }
+    const barRect = menubarRef.current.getBoundingClientRect();
+    const dropRect = dropdownRef.current.getBoundingClientRect();
+    let shift = 0;
+    if (dropRect.right > barRect.right - 2) {
+      shift = barRect.right - 2 - dropRect.right;
+    }
+    if (dropRect.left + shift < barRect.left + 2) {
+      shift = barRect.left + 2 - dropRect.left;
+    }
+    setDropdownShift({ label: openMenuLabel, x: Math.round(shift) });
+  }, [openMenuLabel, viewport.width]);
+
+  const handleMenuBarKeyDown = (
+    e: ReactKeyboardEvent<HTMLDivElement>,
+    currentIndex: number
+  ) => {
+    const dropdownMenus = resolvedMenus.filter((m) => m.kind === 'dropdown');
+    if (dropdownMenus.length === 0) return;
+
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const delta = e.key === 'ArrowRight' ? 1 : -1;
+      const nextIdx =
+        (currentIndex + delta + resolvedMenus.length) % resolvedMenus.length;
+      const nextEntry = resolvedMenus[nextIdx];
+      if (nextEntry.kind === 'dropdown') {
+        setOpenMenuLabel(nextEntry.label);
+      } else {
+        setOpenMenuLabel(null);
+      }
+      const buttons = menubarRef.current?.querySelectorAll<HTMLButtonElement>(
+        '.xp-window__menuitem'
+      );
+      buttons?.[nextIdx]?.focus();
+      e.preventDefault();
+    }
+  };
+
   const handleTitlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('button')) return;
+    setOpenMenuLabel(null);
     onFocus();
     if (state.isMaximized || isMobile) return;
 
@@ -176,18 +278,105 @@ export function XpWindow({
         </div>
       </div>
 
-      {config.menuItems && config.menuItems.length > 0 && (
-        <div className="xp-window__menubar" role="menubar">
-          {config.menuItems.map((item) => (
-            <button
-              key={item}
-              type="button"
-              className="xp-window__menuitem"
-              onClick={() => onMenuItemClick?.(item)}
-            >
-              {item}
-            </button>
-          ))}
+      {resolvedMenus.length > 0 && (
+        <div
+          ref={menubarRef}
+          className="xp-window__menubar"
+          role="menubar"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {resolvedMenus.map((entry, idx) => {
+            const isOpen =
+              entry.kind === 'dropdown' && openMenuLabel === entry.label;
+            const shiftX =
+              dropdownShift?.label === entry.label ? dropdownShift.x : 0;
+
+            return (
+              <div
+                key={entry.label}
+                className="xp-window__menu-group"
+                onKeyDown={(e) => handleMenuBarKeyDown(e, idx)}
+              >
+                <button
+                  type="button"
+                  role="menuitem"
+                  aria-haspopup={entry.kind === 'dropdown' ? 'menu' : undefined}
+                  aria-expanded={entry.kind === 'dropdown' ? isOpen : undefined}
+                  className={`xp-window__menuitem ${isOpen ? 'is-open' : ''}`}
+                  onMouseEnter={() => {
+                    if (openMenuLabel !== null) {
+                      setOpenMenuLabel(
+                        entry.kind === 'dropdown' ? entry.label : null
+                      );
+                    }
+                  }}
+                  onClick={() => {
+                    onFocus();
+                    if (entry.kind === 'action') {
+                      setOpenMenuLabel(null);
+                      entry.action();
+                      return;
+                    }
+                    setOpenMenuLabel((prev) =>
+                      prev === entry.label ? null : entry.label
+                    );
+                  }}
+                >
+                  {entry.label}
+                </button>
+
+                {isOpen && entry.kind === 'dropdown' && (
+                  <div
+                    ref={dropdownRef}
+                    className="xp-window__dropdown"
+                    style={
+                      shiftX !== 0 ? { left: `${shiftX}px` } : undefined
+                    }
+                    role="menu"
+                    aria-label={`${entry.label} menu`}
+                  >
+                    {entry.items.map((item) => (
+                      <div key={item.id}>
+                        {item.dividerBefore && (
+                          <div className="xp-window__dropdown-divider" />
+                        )}
+                        <button
+                          type="button"
+                          role={
+                            item.checked !== undefined
+                              ? 'menuitemcheckbox'
+                              : 'menuitem'
+                          }
+                          aria-checked={item.checked}
+                          disabled={item.disabled}
+                          className={`xp-window__dropdown-item ${
+                            item.disabled ? 'is-disabled' : ''
+                          }`}
+                          onClick={() => {
+                            if (item.disabled) return;
+                            setOpenMenuLabel(null);
+                            item.action();
+                          }}
+                        >
+                          <span className="xp-window__dropdown-check">
+                            {item.checked ? '✓' : ''}
+                          </span>
+                          <span className="xp-window__dropdown-label">
+                            {item.label}
+                          </span>
+                          {item.shortcut && (
+                            <span className="xp-window__dropdown-shortcut">
+                              {item.shortcut}
+                            </span>
+                          )}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       )}
 
@@ -195,9 +384,11 @@ export function XpWindow({
         {children}
       </div>
 
-      <div className="xp-window__statusbar">
-        <span>{statusOverride ?? config.statusText}</span>
-      </div>
+      {showStatusBar && (
+        <div className="xp-window__statusbar">
+          <span>{statusOverride ?? config.statusText}</span>
+        </div>
+      )}
     </section>
   );
 }

@@ -25,22 +25,14 @@ export function ResumeContent() {
         <aside className="win-resume__sidebar">
           <section className="win-resume__section">
             <div className="xp-section-bar">🎯 Skills</div>
-            <div className="win-resume__group">
-              <h3 className="win-resume__subheading">Design</h3>
-              <ul className="win-resume__bullets">
-                {RESUME_DATA.skills.design.map((skill) => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="win-resume__group">
-              <h3 className="win-resume__subheading">Tools</h3>
-              <ul className="win-resume__bullets">
-                {RESUME_DATA.skills.tools.map((tool) => (
-                  <li key={tool}>{tool}</li>
-                ))}
-              </ul>
-            </div>
+            {RESUME_DATA.skills.map((group) => (
+              <div key={group.category} className="win-resume__group">
+                <h3 className="win-resume__subheading">{group.category}</h3>
+                <p className="win-resume__skill-copy">
+                  {group.items.join(', ')}
+                </p>
+              </div>
+            ))}
           </section>
 
           <section className="win-resume__section">
@@ -57,7 +49,7 @@ export function ResumeContent() {
           </section>
 
           <section className="win-resume__section">
-            <div className="xp-section-bar">📜 Certificates</div>
+            <div className="xp-section-bar">📜 Certifications</div>
             <ul className="win-resume__bullets">
               {RESUME_DATA.certificates.map((cert) => (
                 <li key={cert.label}>
@@ -73,6 +65,9 @@ export function ResumeContent() {
                   ) : (
                     cert.label
                   )}
+                  {cert.issuer && (
+                    <span className="win-resume__muted"> — {cert.issuer}</span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -82,6 +77,14 @@ export function ResumeContent() {
             <div className="xp-section-bar">📧 Contact</div>
             <div className="win-resume__contact-list">
               {RESUME_DATA.contact.map((item) => {
+                if (!item.href) {
+                  return (
+                    <span key={item.label} className="win-resume__muted">
+                      <span aria-hidden="true">{item.icon}</span>{' '}
+                      <span>{item.label}</span>
+                    </span>
+                  );
+                }
                 const isExternal = item.href.startsWith('http');
                 return (
                   <a
@@ -112,31 +115,6 @@ export function ResumeContent() {
                   </div>
                   <ul className="win-resume__bullets">
                     {exp.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="win-resume__section">
-            <div className="xp-section-bar">📂 Product Case Studies</div>
-            <div className="win-resume__entries">
-              {RESUME_DATA.caseStudies.map((study) => (
-                <article key={study.title} className="win-resume__card">
-                  <div className="win-resume__card-head">
-                    <a
-                      href={study.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="win-resume__study-link"
-                    >
-                      {study.title}
-                    </a>
-                  </div>
-                  <ul className="win-resume__bullets">
-                    {study.bullets.map((bullet) => (
                       <li key={bullet}>{bullet}</li>
                     ))}
                   </ul>

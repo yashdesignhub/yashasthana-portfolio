@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" fill="#F5F8FF" />
+  <defs>
+    <linearGradient id="clarity-left" x1="28" y1="30" x2="72" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#50E6FF" />
+      <stop offset="100%" stop-color="#0078D4" />
+    </linearGradient>
+    <linearGradient id="clarity-right" x1="60" y1="24" x2="100" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8661C5" />
+      <stop offset="100%" stop-color="#3B4CE2" />
+    </linearGradient>
+  </defs>
+  <rect x="26" y="34" width="22" height="60" rx="11" fill="url(#clarity-left)" />
+  <rect x="53" y="24" width="22" height="80" rx="11" fill="#2B7FFF" fill-opacity="0.88" />
+  <rect x="80" y="42" width="22" height="52" rx="11" fill="url(#clarity-right)" />
+</svg>

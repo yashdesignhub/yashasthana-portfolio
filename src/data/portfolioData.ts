@@ -1,11 +1,14 @@
 import myToolsIcon from '../assets/my-tools-icon.png';
 import toolFigma from '../assets/tool-figma.png';
+import toolFigjam from '../assets/tool-figjam.svg';
 import toolFramer from '../assets/tool-framer.png';
 import toolJittr from '../assets/tool-jittr.png';
 import toolProtopie from '../assets/tool-protopie.png';
+import toolPhotoshop from '../assets/tool-photoshop.svg';
+import toolIllustrator from '../assets/tool-illustrator.svg';
+import toolClarity from '../assets/tool-clarity.svg';
 import toolClaude from '../assets/tool-claude.png';
 import toolChatgpt from '../assets/tool-chatgpt.png';
-import toolLovable from '../assets/tool-lovable.svg';
 import toolAntigravity from '../assets/tool-antigravity.svg';
 import type { DesktopAppConfig } from '../types/desktop';
 
@@ -28,10 +31,11 @@ export const DESKTOP_APPS: DesktopAppConfig[] = [
     taskbarLabel: '📁 My Tools',
     windowTitle: 'My Tools – Yash Asthana',
     iconImage: myToolsIcon,
-    width: 420,
-    defaultPosition: { x: 120, y: 150 },
+    width: 520,
+    bodyHeight: 440,
+    defaultPosition: { x: 120, y: 50 },
     menuItems: ['File', 'Edit', 'View', 'Help'],
-    statusText: '8 AI-Driven Skills',
+    statusText: '4 Skill Areas · 41 Skills & Tools',
   },
   {
     id: 'about-me',
@@ -140,18 +144,27 @@ export const WORK_PROJECTS: WorkProject[] = [
 export interface ToolItem {
   name: string;
   image: string;
+  tooltip?: string;
   cropped?: boolean;
 }
 
 export const TOOL_ITEMS: ToolItem[] = [
   { name: 'Figma', image: toolFigma },
+  { name: 'FigJam', image: toolFigjam },
   { name: 'Framer', image: toolFramer, cropped: true },
-  { name: 'Jittr', image: toolJittr },
-  { name: 'Protopie', image: toolProtopie },
-  { name: 'Claude AI', image: toolClaude },
+  { name: 'ProtoPie', image: toolProtopie },
+  { name: 'Jitter', image: toolJittr },
+  { name: 'Photoshop', image: toolPhotoshop, tooltip: 'Adobe Photoshop' },
+  { name: 'Illustrator', image: toolIllustrator, tooltip: 'Adobe Illustrator' },
+  { name: 'Clarity', image: toolClarity, tooltip: 'Microsoft Clarity' },
   { name: 'ChatGPT', image: toolChatgpt },
-  { name: 'Lovable', image: toolLovable },
-  { name: 'Antigravity', image: toolAntigravity },
+  { name: 'Claude', image: toolClaude },
+  {
+    name: 'Antigravity',
+    image: toolAntigravity,
+    tooltip:
+      'AI-assisted exploration, research synthesis, and rapid prototyping',
+  },
 ];
 
 export const ABOUT_SKILLS_ROWS: string[][] = [
@@ -189,80 +202,140 @@ export const ABOUT_CERTIFICATES = [
 export const RESUME_PDF_URL =
   'https://drive.google.com/file/d/1hvxH_IyrQwZB2Ttm57rqj7j4gALUhO8t/view?usp=sharing';
 
+export interface ResumeSkillGroup {
+  category: string;
+  items: string[];
+}
+
 export interface ResumeExperienceItem {
   role: string;
   period: string;
   bullets: string[];
 }
 
-export interface ResumeCaseStudyItem {
-  title: string;
-  url: string;
-  bullets: string[];
-}
-
 export const RESUME_DATA = {
   name: 'Yash Asthana',
-  role: 'Product Designer | UI UX Designer',
+  role: 'Product Designer | UI/UX Designer',
+  location: 'Bengaluru, India',
   summary:
-    'Product Designer with 4 years of experience designing web and mobile products from research to high-fidelity prototypes. Skilled at translating user insights into intuitive interfaces that improve usability, engagement, and product outcomes.',
-  skills: {
-    design: [
-      'Product Design',
-      'UX Research',
-      'Interaction Design',
-      'Wireframing',
-      'Prototyping',
-      'Design Systems',
-    ],
-    tools: ['Figma', 'Framer', 'FigJam', 'Photoshop', 'Illustrator'],
-  },
-  education: [
+    'Product Designer designing end-to-end web and mobile products—from UX research, information architecture, and interaction design to high-fidelity prototypes and scalable design systems. Experienced in 0-to-1 product execution, simplifying complex workflows, evaluating usability through analytics and testing, and partnering with engineering through implementation.',
+  skills: [
     {
-      degree: 'B.E. Civil Engineering',
-      school: 'Ramaiah Institute of Technology',
-      period: '2019 – 2023',
+      category: 'Product Design',
+      items: [
+        'Product Design',
+        'UI/UX Design',
+        'Interaction Design',
+        'Visual Design',
+        'User-Centered Design',
+        'Responsive Web Design',
+        'Mobile App Design',
+        'Wireframing',
+        'High-Fidelity UI',
+        'Prototyping',
+      ],
     },
+    {
+      category: 'UX & Research',
+      items: [
+        'UX Research',
+        'User Interviews',
+        'Usability Testing',
+        'User Journey Mapping',
+        'User Flows',
+        'Information Architecture',
+        'Workflow Design',
+        'Problem Framing',
+        'Usability Audits',
+        'Accessibility Fundamentals',
+      ],
+    },
+    {
+      category: 'Product Execution',
+      items: [
+        'Design Systems',
+        'Component Libraries',
+        'Product Discovery',
+        'Data-Informed Design',
+        'Design Documentation',
+        'Developer Handoff',
+        'Design QA',
+        'Cross-Functional Collaboration',
+        'Iterative Design',
+        'Stakeholder Collaboration',
+      ],
+    },
+    {
+      category: 'Tools & AI Workflows',
+      items: [
+        'Figma',
+        'FigJam',
+        'Framer',
+        'ProtoPie',
+        'Jitter',
+        'Adobe Photoshop',
+        'Adobe Illustrator',
+        'Microsoft Clarity',
+        'ChatGPT',
+        'Claude',
+        'Antigravity (AI-assisted exploration, research synthesis, and rapid prototyping)',
+      ],
+    },
+  ] as ResumeSkillGroup[],
+  education: [
     {
       degree: 'Product Designer Fellowship',
       school: 'NextLeap',
       period: '2025 – 2026',
     },
+    {
+      degree: 'B.E. Civil Engineering',
+      school: 'Ramaiah Institute of Technology',
+      period: '2019 – 2023',
+    },
   ],
   certificates: [
     {
       label: 'Product Designer Fellowship',
+      issuer: 'NextLeap',
       url: 'https://nextleap.app/certificates/verify/nlcert90xknn0a49z9mtpy',
     },
     {
       label: 'AI-Driven Product Designer',
+      issuer: 'LinkedIn Learning',
       url: 'https://www.linkedin.com/learning/certificates/7d25e4aaeb4ba116567e6399d14f90cc4d948c7b6b8e3b969cb2112702d1b4f5?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BO3CZRI8%2BTGSww2F7z9KxYw%3D%3D',
     },
     {
       label: 'Google UX Design',
+      issuer: 'Google (Coursera)',
       url: 'https://www.coursera.org/account/accomplishments/professional-cert/HTGJ9Q3N3GHG?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=prof',
     },
   ],
   contact: [
     {
+      icon: '📍',
+      label: 'Bengaluru, India',
+      href: '',
+    },
+    {
       icon: '✉️',
-      label: 'Email',
+      label: 'yashasthana10@gmail.com',
       href: 'mailto:yashasthana10@gmail.com',
     },
     {
       icon: '📞',
-      label: '+919026546917',
+      label: '+91 9026546917',
       href: 'tel:+919026546917',
     },
     {
       icon: '💼',
-      label: 'LinkedIn',
+      label: 'linkedin.com/in/yashasthanaa',
       href: 'https://www.linkedin.com/in/yashasthanaa/',
     },
     {
-      icon: '🎨',
-      label: 'Portfolio',
-      href: 'https://www.behance.net/yashasthana',
+      icon: '🌐',
+      label: 'yashasthana-portfolio.vercel.app',
+      href: 'https://yashasthana-portfolio.vercel.app/',
     },
   ],
   experience: [
@@ -270,67 +343,44 @@ export const RESUME_DATA = {
       role: 'Product Designer | Helpee Elder Care',
       period: 'July 2026 – Present',
       bullets: [
-        'Designed end-to-end product experiences across caregiver and customer-facing apps.',
-        'Uncovered user needs and design opportunities through stakeholder research and UX audits.',
-        'Simplified complex workflows across caregiver onboarding, availability, payments, and service management.',
-        'Translated business requirements into intuitive user flows, information architecture, and high-fidelity UI.',
-        'Leveraged website analytics and implementation reviews to identify usability gaps and inform design improvements.',
+        'Designed the Caregiver PWA from 0 to 1 across onboarding, job allocation (care requirements, mobility needs, tasks, distance, earnings), rate-card, and payout workflows tailored for varied digital literacy.',
+        'Simplified caregiver availability into 4 clear states (Available, Unavailable, On Assignment, Inactive) via a self-service workflow, with 118 unique caregivers recording availability independently in the November dataset.',
+        "Designed the Customer PWA from 0 to 1, simplifying elder care details, Today's Care, Care Manager access, payments, and a post-4-hour caregiver-fit feedback flow with structured mismatch reporting and replacement confirmation.",
+        'Built and maintained the Helpee design system (reusable UI components, typography, colour foundations) across both PWAs, collaborating with engineering on developer handoff and implementation QA.',
+        'Conducted website UX audits and post-redesign analytics reviews across 4,900+ pageviews (Clarity & analytics), tracking request-quote (+54%), order success (+103%), scroll depth (+20%), quick-backs (-27%), and hard bounce (-29%).',
       ],
     },
     {
       role: 'Freelance Product Designer',
       period: 'May 2025 – July 2026',
       bullets: [
-        'Designed end-to-end product experiences for web and mobile platforms using Figma.',
-        'Conducted UX research and usability testing to refine flows.',
-        'Built reusable UI components and scalable design systems.',
+        'Designed end-to-end web and mobile product experiences in Figma, translating requirements into user flows, wireframes, high-fidelity UI, and interactive prototypes.',
+        'Conducted UX research and usability testing to refine workflows while building reusable component libraries and collaborating directly with stakeholders.',
       ],
     },
     {
       role: 'UI/UX Design Intern | Wyreflow Technologies',
-      period: 'Nov 2024 – Feb 2025',
+      period: 'November 2024 – February 2025',
       bullets: [
-        'Conducted user research to identify usability issues and improve product workflows.',
-        'Improved usability by 15% and engagement by 20%.',
-        'Designed prototypes and collaborated with developers in agile product cycles.',
+        'Conducted user research and workflow analysis to surface usability friction, contributing to a reported 15% improvement in product usability and a 20% increase in user engagement.',
+        'Designed and refined interactive prototypes while collaborating with developers in agile product cycles.',
       ],
     },
     {
       role: 'Graphics & UI/UX Designer | Huemn',
-      period: 'Mar 2024 – Sept 2024',
+      period: 'March 2024 – September 2024',
       bullets: [
-        'Designed UI layouts and interface components for digital platforms.',
-        'Created visual assets supporting product and marketing.',
+        'Designed UI layouts, reusable interface components, and visual assets supporting product and marketing needs.',
       ],
     },
     {
-      role: 'Freelance UI UX Designer',
-      period: 'Mar 2021 – Dec 2022',
+      role: 'Freelance UI/UX Designer',
+      period: 'March 2021 – December 2022',
       bullets: [
-        'Designed web and mobile interfaces end-to-end using Figma, from research and wireframes to final UI, tailored to user and business needs.',
+        'Designed web and mobile interfaces end to end in Figma from user requirements to wireframes and final UI.',
       ],
     },
   ] as ResumeExperienceItem[],
-  caseStudies: [
-    {
-      title: 'Twilight Transition | Instagram Sleep UX',
-      url: 'https://www.behance.net/gallery/245341791/Twilight-Transition',
-      bullets: [
-        'Designed a UX intervention to reduce late-night doomscrolling.',
-        'Introduced sensory UI cues and friction-based interaction pauses.',
-        'Built an interactive prototype demonstrating improved bedtime disengagement.',
-      ],
-    },
-    {
-      title: 'Zomato Menu-to-Meal | UX Redesign',
-      url: 'https://zomato-menu-to-meal.vercel.app/',
-      bullets: [
-        'Created a UX solution to minimize user decision fatigue.',
-        'Redesigned key flows (homepage, search, cart) to improve clarity and navigation.',
-        'Developed an interactive prototype showcasing a smoother ordering flow.',
-      ],
-    },
-  ] as ResumeCaseStudyItem[],
 };
 
 export const CONTACT_METHODS = [

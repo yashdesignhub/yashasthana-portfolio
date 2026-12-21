@@ -109,7 +109,7 @@ export function XpBootScreen({
       </div>
 
       <div className="xp-boot__footer" aria-hidden="true">
-        <span>Copyright © 2026 Yash Asthana</span>
+        <span>Copyright © 2026 Yash Asthana</span>{' '}
         <span className="xp-boot__footer-brand">Portfolio Edition</span>
       </div>
     </div>

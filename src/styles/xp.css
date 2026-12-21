@@ -2237,6 +2237,7 @@ body,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   font-size: clamp(9.5px, 1.1vw, 11px);
   color: #7e8592;
 }

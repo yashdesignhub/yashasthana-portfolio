@@ -149,7 +149,7 @@ export const TOOL_ITEMS: ToolItem[] = [
   { name: 'Jittr', image: toolJittr },
   { name: 'Protopie', image: toolProtopie },
   { name: 'Claude AI', image: toolClaude },
-  { name: 'ChatGpt', image: toolChatgpt },
+  { name: 'ChatGPT', image: toolChatgpt },
   { name: 'Lovable', image: toolLovable },
   { name: 'Antigravity', image: toolAntigravity },
 ];
@@ -162,7 +162,7 @@ export const ABOUT_SKILLS_ROWS: string[][] = [
 
 export const ABOUT_EDUCATION = [
   {
-    degree: 'B.E Civil Engineering',
+    degree: 'B.E. Civil Engineering',
     school: 'Ramaiah Institute of Technology (2019 - 2023)',
   },
   {
@@ -177,7 +177,7 @@ export const ABOUT_CERTIFICATES = [
     url: 'https://nextleap.app/certificates/verify/nlcert90xknn0a49z9mtpy',
   },
   {
-    label: 'AI - Driven Product Design',
+    label: 'AI-Driven Product Design',
     url: 'https://www.linkedin.com/learning/certificates/7d25e4aaeb4ba116567e6399d14f90cc4d948c7b6b8e3b969cb2112702d1b4f5?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BO3CZRI8%2BTGSww2F7z9KxYw%3D%3D',
   },
   {
@@ -215,7 +215,7 @@ export const RESUME_DATA = {
       'Prototyping',
       'Design Systems',
     ],
-    tools: ['Figma', 'Framer', 'Figjam', 'Photoshop', 'Illustrator'],
+    tools: ['Figma', 'Framer', 'FigJam', 'Photoshop', 'Illustrator'],
   },
   education: [
     {
@@ -225,7 +225,7 @@ export const RESUME_DATA = {
     },
     {
       degree: 'Product Designer Fellowship',
-      school: 'Nextleap',
+      school: 'NextLeap',
       period: '2025 – 2026',
     },
   ],
@@ -322,7 +322,7 @@ export const RESUME_DATA = {
       ],
     },
     {
-      title: 'Menu to Meal | Zomato UX Redesign',
+      title: 'Zomato Menu-to-Meal | UX Redesign',
       url: 'https://zomato-menu-to-meal.vercel.app/',
       bullets: [
         'Created a UX solution to minimize user decision fatigue.',
@@ -363,7 +363,7 @@ export const LINKEDIN_PREVIEW = {
   headline: 'Product Designer | UI UX Designer',
   location: 'Lucknow, India · 4+ Years Experience',
   currentOrg: 'Helpee Elder Care',
-  education: 'Ramaiah Institute of Technology · Nextleap',
+  education: 'Ramaiah Institute of Technology · NextLeap',
   about:
     'Product Designer with 4 years of experience designing web and mobile products from research to high-fidelity prototypes. Skilled at translating user insights into intuitive interfaces that improve usability, engagement, and product outcomes.',
   highlights: [

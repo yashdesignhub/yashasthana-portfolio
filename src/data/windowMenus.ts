@@ -61,7 +61,9 @@ export function buildWindowMenus(
 
   const fileItems: WindowMenuActionItem[] = [];
   if (id === 'my-work') {
-    const featured = WORK_PROJECTS[1];
+    const featured =
+      WORK_PROJECTS.find((project) => project.title.includes('Zomato')) ??
+      WORK_PROJECTS[0];
     fileItems.push({
       id: 'open-zomato',
       label: 'Open Zomato Menu-to-Meal...',

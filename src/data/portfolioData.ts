@@ -116,16 +116,16 @@ export interface WorkProject {
 
 export const WORK_PROJECTS: WorkProject[] = [
   {
-    title: '🍟 Swiggy Group Mode UX',
-    description:
-      'I designed Swiggy Group Mode - a product thinking-led UX concept that simplifies shared decision-making, reduces friction, and helps users move from chaos to checkout faster.',
-    url: 'https://www.behance.net/gallery/246268171/Swiggy-Group-Mode-UX',
-  },
-  {
     title: '🍕 Zomato Menu-to-Meal',
     description:
       'Redesigning the food ordering experience to reduce decision fatigue. A deep dive into choice architecture, cognitive load, and micro-interaction design.',
     url: 'https://zomato-menu-to-meal.vercel.app/',
+  },
+  {
+    title: '🍟 Swiggy Group Mode UX',
+    description:
+      'I designed Swiggy Group Mode - a product thinking-led UX concept that simplifies shared decision-making, reduces friction, and helps users move from chaos to checkout faster.',
+    url: 'https://www.behance.net/gallery/246268171/Swiggy-Group-Mode-UX',
   },
   {
     title: '🌙 Twilight Transition – Instagram Sleep UX',
